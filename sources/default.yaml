@@ -305,3 +305,445 @@ domains:
         path: Doc/library/sqlite3.rst
         pin: 6ffa102ad71dc70be5ff349dc26770632325bb4c
         license: PSF-2.0 (docs; code examples under Zero-Clause BSD)
+  hermes:
+    title: Hermes Agent configuration, operation and extensions
+    files:
+    - .hermes/config.yaml
+    - .hermes/profiles/*/config.yaml
+    - plugin.yaml
+    topics:
+    - hermes agent
+    - hermes-agent
+    - hermes plugin
+    - hermes gateway
+    - hermes cron
+    - hermes profile
+    - hermes provider
+    - hermes skills
+    sources:
+    - id: hermes-docs
+      name: Nous Research, Hermes Agent documentation index
+      kind: reference
+      consult: curl -fsSL https://hermes-agent.nousresearch.com/docs/llms.txt; then read the linked documentation page for the task
+      markers:
+      - hermes-agent.nousresearch.com/docs/llms.txt
+      license: unverified (link only)
+    - id: hermes-agent-skill
+      name: Nous Research, Hermes Agent official skill
+      kind: doctrine
+      consult: hermes skills inspect NousResearch/hermes-agent/skills/autonomous-ai-agents/hermes-agent
+      markers:
+      - NousResearch/hermes-agent/skills/autonomous-ai-agents/hermes-agent
+      repo: NousResearch/hermes-agent
+      path: skills/autonomous-ai-agents/hermes-agent/SKILL.md
+      pin: 805d208d97b1045a0815957a62087f7c6e29b657
+      license: MIT
+    - id: hermes-plugin-guide
+      name: Nous Research, Hermes plugin developer guide
+      kind: reference
+      consult: curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/apps/docs/content/en/developer-guide/plugins/index.md
+      markers:
+      - apps/docs/content/en/developer-guide/plugins/index.md
+      repo: NousResearch/hermes-agent
+      path: apps/docs/content/en/developer-guide/plugins/index.md
+      pin: 939dc71d916b1a8c1a3ea4be505ce998a03420dc
+      license: MIT
+    - id: hermes-plugin-catalog
+      name: Nous Research, plugin catalog admission rules
+      kind: reference
+      consult: curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/plugin-catalog/README.md
+      markers:
+      - plugin-catalog/README.md
+      repo: NousResearch/hermes-agent
+      path: plugin-catalog/README.md
+      pin: c914bfd64484e1849d874d38da5e8840a14a8ca2
+      license: MIT
+  agent-craft:
+    title: Agent skills, prompts, context and workflows
+    files:
+    - SKILL.md
+    topics:
+    - prompt engineering
+    - context engineering
+    - skill.md
+    - system prompt
+    - agent workflow
+    - agent skills
+    sources:
+    - id: agent-skills-spec
+      name: Agent Skills, open specification and skill creation guidance
+      kind: reference
+      consult: curl -sL https://agentskills.io/llms.txt; curl -sL https://agentskills.io/specification.md
+      markers:
+      - agentskills.io
+      repo: agentskills/agentskills
+      path: docs/specification.mdx
+      pin: 217be548739f21d6008915c29aefe320ea1a90af
+      license: CC-BY-4.0
+    - id: anthropic-skill-creator
+      name: Anthropic, skill-creator authoring and evaluation workflow
+      kind: doctrine
+      consult: hermes skills inspect anthropics/skills/skills/skill-creator
+      markers:
+      - anthropics/skills/skills/skill-creator
+      repo: anthropics/skills
+      path: skills/skill-creator/SKILL.md
+      pin: b0cbd3df1533b396d281a6886d5132f623393a9c
+      license: Apache-2.0
+    - id: anthropic-agent-engineering
+      name: Anthropic Engineering, agent workflows and context engineering
+      kind: reference
+      consult: curl -sL https://www.anthropic.com/engineering/building-effective-agents; curl -sL https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+      markers:
+      - anthropic.com/engineering/building-effective-agents
+      - anthropic.com/engineering/effective-context-engineering-for-ai-agents
+      license: unverified (link only)
+    - id: openai-prompt-engineering
+      name: OpenAI, prompt engineering guide
+      kind: reference
+      consult: curl -sL https://platform.openai.com/docs/guides/prompt-engineering
+      markers:
+      - platform.openai.com/docs/guides/prompt-engineering
+      license: unverified (link only)
+  llm-providers:
+    title: LLM provider APIs, model selection and pricing
+    files: []
+    topics:
+    - anthropic api
+    - claude api
+    - openai api
+    - gemini api
+    - openrouter
+    - prompt caching
+    - tool use
+    - function calling
+    sources:
+    - id: anthropic-api-docs
+      name: Anthropic Claude Developer Platform documentation
+      kind: reference
+      consult: curl -fsSL https://platform.claude.com/llms.txt; then fetch the linked Markdown page for the specific API question
+      markers:
+      - platform.claude.com/llms.txt
+      license: unverified (link only)
+    - id: openai-api-docs
+      name: OpenAI API guides and endpoint reference
+      kind: reference
+      consult: curl -fsSL https://developers.openai.com/api/llms.txt; then fetch the guides or endpoint reference index and the relevant linked page
+      markers:
+      - developers.openai.com/api/llms.txt
+      license: unverified (link only)
+    - id: gemini-api-docs
+      name: Google Gemini API and AI Studio documentation
+      kind: reference
+      consult: curl -fsSL https://aistudio.google.com/llms.txt; then fetch the linked Markdown page for the specific API question
+      markers:
+      - aistudio.google.com/llms.txt
+      license: unverified (link only)
+    - id: openrouter-api-docs
+      name: OpenRouter documentation and API reference
+      kind: reference
+      consult: curl -fsSL https://openrouter.ai/docs/llms.txt; then fetch the linked documentation or API reference page for the specific question
+      markers:
+      - openrouter.ai/docs/llms.txt
+      license: unverified (link only)
+  agent-security:
+    title: Autonomous AI agent security (prompt injection, credentials, tool permissions, exfiltration)
+    files: []
+    topics:
+    - prompt injection
+    - indirect prompt injection
+    - agent security
+    - agentic security
+    - api key
+    - api keys
+    - exfiltration
+    - tool permissions
+    - secrets management
+    sources:
+    - id: owasp-ai-agent-security
+      name: OWASP Cheat Sheet Series, AI Agent Security
+      kind: reference
+      consult: curl -fsSL https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/AI_Agent_Security_Cheat_Sheet.md
+      markers:
+      - AI_Agent_Security_Cheat_Sheet.md
+      repo: OWASP/CheatSheetSeries
+      path: cheatsheets/AI_Agent_Security_Cheat_Sheet.md
+      pin: ef4e12b91948b220facbe133f8f17f7a1149185e
+      license: CC-BY-SA-4.0
+    - id: owasp-prompt-injection
+      name: OWASP Cheat Sheet Series, LLM Prompt Injection Prevention
+      kind: reference
+      consult: curl -fsSL https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.md
+      markers:
+      - LLM_Prompt_Injection_Prevention_Cheat_Sheet.md
+      repo: OWASP/CheatSheetSeries
+      path: cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.md
+      pin: 24dce185b93a46966bf3b2d7846fc614c52aa8a5
+      license: CC-BY-SA-4.0
+    - id: owasp-secrets-management
+      name: OWASP Cheat Sheet Series, Secrets Management
+      kind: reference
+      consult: curl -fsSL https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/Secrets_Management_Cheat_Sheet.md
+      markers:
+      - Secrets_Management_Cheat_Sheet.md
+      repo: OWASP/CheatSheetSeries
+      path: cheatsheets/Secrets_Management_Cheat_Sheet.md
+      pin: 4a6926e678aeda2d6e9730de2a7fab0c500997ed
+      license: CC-BY-SA-4.0
+    - id: simon-willison-prompt-injection
+      name: Simon Willison, prompt injection and the lethal trifecta
+      kind: reading
+      consult: curl -fsSL https://simonwillison.net/atom/everything/ ; curl -fsSL https://simonwillison.net/tags/prompt-injection/ ; curl -fsSL https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+      markers:
+      - simonwillison.net/tags/prompt-injection
+      - simonwillison.net/2025/Jun/16/the-lethal-trifecta
+      feed: https://simonwillison.net/atom/everything/
+      links:
+      - title: The lethal trifecta for AI agents
+        url: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+      - title: Prompt injection articles
+        url: https://simonwillison.net/tags/prompt-injection/
+      license: unverified (link only)
+  productivity-apis:
+    title: Productivity APIs (Google Workspace and Microsoft Graph, OAuth and permissions)
+    files: []
+    topics:
+    - google workspace
+    - gmail api
+    - google calendar api
+    - google drive api
+    - google docs api
+    - google sheets api
+    - microsoft graph
+    - outlook api
+    - onedrive api
+    - microsoft todo api
+    - oauth scope
+    sources:
+    - id: google-workspace-cli
+      name: Google Workspace CLI documentation (agent commands and service coverage)
+      kind: reference
+      consult: curl -fsSL https://developers.google.com/workspace/guides/workspace-cli.md.txt
+      markers:
+      - developers.google.com/workspace/guides/workspace-cli
+      license: unverified (link only)
+    - id: google-oauth-scopes
+      name: Google OAuth 2.0 scopes for Google APIs
+      kind: reference
+      consult: curl -fsSL https://developers.google.com/identity/protocols/oauth2/scopes.md.txt
+      markers:
+      - developers.google.com/identity/protocols/oauth2/scopes
+      license: unverified (link only)
+    - id: microsoft-graph-docs
+      name: Microsoft Graph documentation (overview, REST API and permissions)
+      kind: reference
+      consult: curl -fsSL https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/concepts/overview.md && curl -fsSL https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/concepts/permissions-reference.md
+      markers:
+      - microsoftgraph/microsoft-graph-docs-contrib
+      repo: microsoftgraph/microsoft-graph-docs-contrib
+      path: concepts/permissions-reference.md
+      pin: 7d5776ccbddad6eff3ce1f6d959f9cce04aa5a6e
+      license: CC-BY-4.0
+  browser-automation:
+    title: Browser automation (Playwright, robust locators, waits, crawling)
+    files:
+    - playwright.config.*
+    topics:
+    - playwright
+    - browser automation
+    - headless browser
+    - web scraping
+    - browser scraping
+    - chrome devtools protocol
+    sources:
+    - id: playwright-best-practices
+      name: Microsoft Playwright, best practices for reliable automation
+      kind: reference
+      consult: curl -fsSL https://playwright.dev/docs/best-practices
+      markers:
+      - playwright.dev/docs/best-practices
+      repo: microsoft/playwright
+      path: docs/src/best-practices-js.md
+      pin: fe5a1c6eb42418ab81cb9f1b9b594daefe0f9f3f
+      license: Apache-2.0
+    - id: playwright-locators
+      name: Microsoft Playwright, locators and auto-waiting
+      kind: reference
+      consult: curl -fsSL https://playwright.dev/docs/locators
+      markers:
+      - playwright.dev/docs/locators
+      repo: microsoft/playwright
+      path: docs/src/locators.md
+      pin: e91b0c3c973c7ad330e4288955341f4002c20572
+      license: Apache-2.0
+    - id: playwright-mcp
+      name: Microsoft Playwright MCP, browser automation for agents
+      kind: reference
+      consult: curl -fsSL https://raw.githubusercontent.com/microsoft/playwright-mcp/main/README.md
+      markers:
+      - microsoft/playwright-mcp
+      repo: microsoft/playwright-mcp
+      path: README.md
+      pin: 1c3292069e5e04b6f206734eaa64464c6fc10cea
+      license: Apache-2.0
+    - id: robots-exclusion-protocol
+      name: IETF RFC 9309, Robots Exclusion Protocol
+      kind: reference
+      consult: curl -fsSL https://www.rfc-editor.org/rfc/rfc9309.txt
+      markers:
+      - rfc-editor.org/rfc/rfc9309
+      license: unverified (link only)
+  social-platforms:
+    title: Social platform publishing and automation (X, LinkedIn, Reddit, Instagram)
+    files: []
+    topics:
+    - linkedin post
+    - linkedin api
+    - linkedin automation
+    - x api
+    - x automation
+    - tweet
+    - twitter api
+    - subreddit
+    - reddit api
+    - reddit bot
+    - instagram api
+    - instagram automation
+    - meta developer policy
+    sources:
+    - id: x-developer-policy
+      name: X Developer Policy and X API documentation index
+      kind: reference
+      consult: curl -fsSL https://docs.x.com/developer-terms/policy.md && curl -fsSL https://docs.x.com/x-api/llms.txt
+      markers:
+      - docs.x.com/developer-terms/policy.md
+      - docs.x.com/x-api/llms.txt
+      license: unverified (link only)
+    - id: linkedin-policies-api
+      name: LinkedIn community and automation policies and Marketing API documentation
+      kind: reference
+      consult: curl -fsSL https://www.linkedin.com/legal/professional-community-policies && curl -fsSL https://www.linkedin.com/help/linkedin/answer/a1341387 && curl -fsSL https://learn.microsoft.com/en-us/linkedin/marketing/
+      markers:
+      - linkedin.com/legal/professional-community-policies
+      - linkedin.com/help/linkedin/answer/a1341387
+      - learn.microsoft.com/en-us/linkedin/marketing/
+      license: unverified (link only)
+    - id: reddit-data-api-terms
+      name: Reddit Data API Terms and Reddit Rules
+      kind: reference
+      consult: curl -fsSL https://redditinc.com/policies/data-api-terms && curl -fsSL https://redditinc.com/policies/reddit-rules
+      markers:
+      - redditinc.com/policies/data-api-terms
+      - redditinc.com/policies/reddit-rules
+      license: unverified (link only)
+    - id: meta-instagram-policy
+      name: Meta Developer Policies and Instagram Platform overview and documentation index
+      kind: reference
+      consult: curl -fsSL https://developers.facebook.com/devpolicy && curl -fsSL https://developers.facebook.com/documentation/instagram-platform/overview && curl -fsSL https://developers.facebook.com/documentation/instagram-platform/llms.txt
+      markers:
+      - developers.facebook.com/devpolicy
+      - developers.facebook.com/documentation/instagram-platform/overview
+      - developers.facebook.com/documentation/instagram-platform/llms.txt
+      license: unverified (link only)
+  email-outreach:
+    title: Email outreach (deliverability, authentication, unsubscribe and compliance)
+    files: []
+    topics:
+    - cold email
+    - cold outreach
+    - email outreach
+    - email deliverability
+    - deliverability
+    - bulk sender
+    - bulk email
+    - email marketing
+    - dmarc
+    - dkim
+    - spf
+    - unsubscribe
+    - can-spam
+    - eprivacy
+    sources:
+    - id: gmail-sender-guidelines
+      name: Google, email sender guidelines for personal Gmail accounts
+      kind: reference
+      consult: curl -fsSL "https://support.google.com/a/answer/81126?hl=en"
+      markers:
+      - support.google.com/a/answer/81126
+      license: unverified (link only)
+    - id: yahoo-sender-best-practices
+      name: Yahoo Sender Hub, sender requirements and recommendations
+      kind: reference
+      consult: curl -fsSL "https://senders.yahooinc.com/best-practices/"
+      markers:
+      - senders.yahooinc.com/best-practices
+      license: unverified (link only)
+    - id: ietf-rfc8058
+      name: IETF RFC 8058, one-click unsubscribe for mailing lists
+      kind: reference
+      consult: curl -fsSL "https://www.rfc-editor.org/rfc/rfc8058.txt"
+      markers:
+      - rfc-editor.org/rfc/rfc8058
+      license: unverified (link only)
+    - id: cnil-electronic-prospecting
+      name: CNIL, electronic direct marketing guidance (France)
+      kind: reference
+      consult: curl -fsSL "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique"
+      markers:
+      - cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique
+      license: unverified (link only)
+    - id: us-code-can-spam
+      name: US House Office of the Law Revision Counsel, CAN-SPAM Act section 7704 (United States)
+      kind: reference
+      consult: curl -fsSL "https://uscode.house.gov/us/usc/t15/s7704/"
+      markers:
+      - uscode.house.gov/us/usc/t15/s7704
+      license: unverified (link only)
+  content-seo:
+    title: Search-friendly web content (quality, AI, spam and structured data)
+    files: []
+    topics:
+    - seo
+    - search console
+    - search engine optimization
+    - helpful content
+    - people-first content
+    - scaled content abuse
+    - spam policies
+    - structured data
+    - rich results
+    - search central
+    sources:
+    - id: google-content-quality
+      name: Google Search Central, people-first and generative AI content guidance
+      kind: reference
+      consult: curl -fsSL https://developers.google.com/search/docs/fundamentals/creating-helpful-content && curl -fsSL https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
+      markers:
+      - creating-helpful-content
+      - using-gen-ai-content
+      license: CC-BY-4.0
+    - id: google-spam-policies
+      name: Google Search Central, spam policies including scaled content abuse
+      kind: reference
+      consult: curl -fsSL https://developers.google.com/search/docs/essentials/spam-policies
+      markers:
+      - search/docs/essentials/spam-policies
+      license: CC-BY-4.0
+    - id: google-structured-data
+      name: Google Search Central, structured data general guidelines
+      kind: reference
+      consult: curl -fsSL https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+      markers:
+      - structured-data/sd-policies
+      license: CC-BY-4.0
+    - id: google-search-central-blog
+      name: Google Search Central Blog, Search announcements and guidance
+      kind: reading
+      consult: curl -fsSL https://developers.google.com/search/blog/feed.xml (recent posts); read the matching post, cite title and link
+      markers:
+      - developers.google.com/search/blog
+      feed: https://developers.google.com/search/blog/feed.xml
+      links:
+      - title: Google Search ranking updates
+        url: https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history
+      license: CC-BY-4.0

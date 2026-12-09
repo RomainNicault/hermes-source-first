@@ -80,6 +80,15 @@ class Catalog(unittest.TestCase):
         for path, want in cases.items():
             self.assertEqual(registry.domains_for_path(self.data, path), want, path)
 
+    def test_hermes_user_domains_route(self):
+        cases = {"/home/me/.hermes/config.yaml": ["hermes"], "/home/me/.hermes/profiles/work/config.yaml": ["hermes"],
+                 "skills/research/SKILL.md": ["agent-craft"], "config.yaml": []}
+        for path, want in cases.items():
+            self.assertEqual(registry.domains_for_path(self.data, path), want, path)
+        for text, dom in {"write a cold email campaign": "email-outreach", "post a tweet": "social-platforms",
+                          "use the anthropic api with prompt caching": "llm-providers"}.items():
+            self.assertIn(dom, registry.topics_for_text(self.data, text), text)
+
     def test_consultation_is_recognized_from_tool_arguments(self):
         text = '{"command": "npx -y modern-web-guidance@latest search \\"light dismiss dialog\\""}'
         self.assertEqual(registry.consulted_domains(self.data, text), {"front-web"})

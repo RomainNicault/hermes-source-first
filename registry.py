@@ -124,7 +124,7 @@ def index_text(data: dict[str, Any]) -> str:
     names = ", ".join(sorted(data.get("domains", {})))
     return (
         f"Source First (expert sources) covers: {names}. "
-        "Before writing code or config in a covered domain, load "
+        "Before relying on memory in a covered domain (code, config, content or a skill), load "
         "skill_view(\"source-first:consult\") or run `hermes source-first show <domain>`, "
         "then query the source. "
         "Local project skills take precedence; cite the source you used."

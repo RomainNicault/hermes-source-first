@@ -53,6 +53,15 @@ A source enters the starter catalog only if a vendor, a standards body or a reco
 | Docker | Docker's agent skills (Compose, builds); Docker docs |
 | SQLite | sqlite.org (PRAGMA, WAL, backup, STRICT tables); Python `sqlite3` docs |
 | UX and design | Nielsen Norman Group; Luke Wroblewski |
+| Hermes itself | Hermes docs; Nous Research's `hermes-agent` skill; plugin guide and catalog rules |
+| Agent craft (skills, prompts, context) | Agent Skills specification; Anthropic `skill-creator`; Anthropic Engineering; OpenAI prompt engineering guide |
+| LLM providers | Anthropic, OpenAI, Gemini and OpenRouter API docs |
+| Agent security | OWASP cheat sheets (AI agents, prompt injection, secrets); Simon Willison on prompt injection |
+| Productivity APIs | Google Workspace (CLI guide, OAuth scopes); Microsoft Graph docs |
+| Browser automation | Playwright best practices and locators; Playwright MCP; RFC 9309 (robots.txt) |
+| Social platforms | X developer policy; LinkedIn community policies and API; Reddit Data API terms; Meta platform policy |
+| Email outreach | Gmail and Yahoo sender requirements; RFC 8058 (one-click unsubscribe); CNIL; CAN-SPAM |
+| Content and SEO | Google Search Central (helpful content, AI content, spam policies, structured data, blog) |
 
 Make it yours in one YAML file: see [Configure](#configure).
 

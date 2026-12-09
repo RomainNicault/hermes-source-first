@@ -1,9 +1,9 @@
 name: source-first
-version: 0.6.0
+version: 0.7.0
 manifest_version: 2
 api_version: 1
 requires_hermes: ">=1.0.0"
-description: "Give your agent the expert sources it should draw on first, per domain, in sessions and when it writes skills. A platform with a starter catalog (web platform, library docs, Cloudflare, Python, Linux, GitHub CI, Docker, SQLite, UX) that you extend and the community grows. One prompt line, a write reminder, /refs, a bundled consult skill, a pin drift check and a local usage journal; no third-party skill installed."
+description: "Give your agent the expert sources it should draw on first, per domain, in sessions and when it writes skills. A platform with a starter catalog (Hermes itself, agent craft, LLM providers, agent security, productivity APIs, browser automation, social platforms, email outreach, SEO, web platform, Cloudflare, Python, Linux, GitHub CI, Docker, SQLite, UX) that you extend and the community grows. One prompt line, a write reminder, /refs, a bundled consult skill, a pin drift check and a local usage journal; no third-party skill installed."
 author: Romain Nicault
 license: MIT
 homepage: https://github.com/RomainNicault/hermes-source-first
