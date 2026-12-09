@@ -1,0 +1,305 @@
+# Default catalog of expert sources, per domain.
+# Users extend or override it with their own file (setting `sources_file`).
+#
+# kind:
+#   tool      - queried at each real question (search/retrieve CLI, docs service)
+#   doctrine  - read without installing, then distilled by selection into local skills
+#   reference - standard or guide used to audit and to compare local rules
+# pin: commit of `path` in `repo` last reviewed; `hermes source-first check` reports drift.
+version: 1
+domains:
+  front-web:
+    title: Front-end web (HTML, CSS, client-side JS, templates)
+    files: ["*.html", "*.htm", "*.css", "*.scss", "*.js", "*.mjs", "*.jsx", "*.ts", "*.tsx", "*.vue", "*.svelte", "*.hbs"]
+    sources:
+      - id: modern-web-guidance
+        name: Modern Web Guidance (Chrome, Edge, Firefox, MDN)
+        kind: tool
+        consult: 'npx -y modern-web-guidance@latest search "<2-5 English words, one capability>" then npx -y modern-web-guidance@latest retrieve "<id>"'
+        markers: ["modern-web-guidance"]
+        repo: GoogleChrome/modern-web-guidance
+        path: skills/modern-web-guidance/SKILL.md
+        pin: 2b4aa13a72dd47cd135b06ce5abfccd92e19b24f
+        license: Apache-2.0
+      - id: ghost-theme-docs
+        name: Ghost Developer Docs, Handlebars themes
+        kind: reference
+        consult: 'curl -s https://docs.ghost.org/themes.md (index : https://docs.ghost.org/llms.txt)'
+        markers: ["docs.ghost.org"]
+        repo: TryGhost/Docs
+        path: themes.mdx
+        # Docs under Ghost Foundation copyright: read and point only, copy no rule.
+        pin: c697f406056d36974597124aa71108ec9da9cae8
+        license: proprietary
+      - id: gscan-rules
+        name: gscan, Ghost theme validation rules
+        kind: reference
+        consult: 'gscan --zip <theme>; rules: TryGhost/gscan packages/gscan/lib/specs/v6.js'
+        markers: ["gscan"]
+        repo: TryGhost/gscan
+        path: packages/gscan/lib/specs/v6.js
+        pin: 36cea73b2fb2f253dfdc1bd1bded1f32aeb3640e
+        license: MIT
+  libraries:
+    title: Third-party library, SDK or CLI APIs
+    files: []
+    sources:
+      - id: context7
+        name: Context7 (Upstash)
+        kind: tool
+        consult: 'npx ctx7@latest library <name> "<question>" then npx ctx7@latest docs <libraryId> "<question>"'
+        markers: ["ctx7", "context7"]
+        repo: upstash/context7
+        path: skills/find-docs/SKILL.md
+        pin: 32dccfd687e29a37919e44bcca85487b3e356590
+        license: MIT
+  cloudflare:
+    title: Cloudflare Workers and platform
+    files: ["wrangler.toml", "wrangler.json", "wrangler.jsonc", "cloudflare.config.ts"]
+    sources:
+      - id: cf-cli
+        name: Cloudflare cf CLI
+        kind: tool
+        consult: 'cf cli search "<task>" then cf schema <command> or cf <command> --help'
+        license: unverified (link only)
+        markers: ["cf cli search", "cf schema"]
+      - id: cloudflare-workers-best-practices
+        name: Cloudflare skills, workers-best-practices
+        kind: doctrine
+        consult: hermes skills inspect cloudflare/skills/skills/workers-best-practices
+        markers: ["cloudflare/skills"]
+        repo: cloudflare/skills
+        path: skills/workers-best-practices/SKILL.md
+        pin: 49a31e0b3229ccdffe4944be9c61bc7481d1d432
+        license: Apache-2.0
+      - id: cloudflare-web-perf
+        name: Cloudflare skills, web-perf
+        kind: doctrine
+        consult: hermes skills inspect cloudflare/skills/skills/web-perf
+        markers: ["cloudflare/skills"]
+        repo: cloudflare/skills
+        path: skills/web-perf/SKILL.md
+        pin: 0e09df4cdbd66350c9d4d3b07e888fc58b3d229b
+        license: Apache-2.0
+      - id: cloudflare-wrangler
+        name: Cloudflare skills, wrangler
+        kind: doctrine
+        consult: hermes skills inspect cloudflare/skills/skills/wrangler
+        markers: ["cloudflare/skills"]
+        repo: cloudflare/skills
+        path: skills/wrangler/SKILL.md
+        pin: 0e09df4cdbd66350c9d4d3b07e888fc58b3d229b
+        license: Apache-2.0
+      - id: cloudflare-turnstile-spin
+        name: Cloudflare skills, turnstile-spin
+        kind: doctrine
+        consult: hermes skills inspect cloudflare/skills/skills/turnstile-spin
+        markers: ["cloudflare/skills"]
+        repo: cloudflare/skills
+        path: skills/turnstile-spin/SKILL.md
+        pin: 0e09df4cdbd66350c9d4d3b07e888fc58b3d229b
+        license: Apache-2.0
+      - id: cloudflare-workers-development
+        name: Cloudflare skills, workers-development
+        kind: doctrine
+        consult: hermes skills inspect cloudflare/skills/skills/workers-development
+        markers: ["cloudflare/skills"]
+        repo: cloudflare/skills
+        path: skills/workers-development/SKILL.md
+        pin: b48aa89edd21f75c53ea806688809a52ea2653c0
+        license: Apache-2.0
+      - id: cloudflare-one
+        name: Cloudflare skills, cloudflare-one (Access, Zero Trust)
+        kind: doctrine
+        consult: hermes skills inspect cloudflare/skills/skills/cloudflare-one
+        markers: ["cloudflare/skills"]
+        repo: cloudflare/skills
+        path: skills/cloudflare-one/SKILL.md
+        pin: 0ebb24138425f111994af3d8d9d5560d2dc68926
+        license: Apache-2.0
+      - id: cloudflare-product-choice
+        name: Cloudflare skills, cloudflare (choix de produit)
+        kind: doctrine
+        consult: hermes skills inspect cloudflare/skills/skills/cloudflare
+        markers: ["cloudflare/skills"]
+        repo: cloudflare/skills
+        path: skills/cloudflare/SKILL.md
+        pin: ff191de7d903788eceaf516a514ae7d3b56b924a
+        license: Apache-2.0
+      - id: cloudflare-workers-profiling
+        name: Cloudflare skills, workers-profiling
+        kind: doctrine
+        consult: hermes skills inspect cloudflare/skills/skills/workers-profiling
+        markers: ["cloudflare/skills"]
+        repo: cloudflare/skills
+        path: skills/workers-profiling/SKILL.md
+        pin: 0e09df4cdbd66350c9d4d3b07e888fc58b3d229b
+        license: Apache-2.0
+      - id: cloudflare-docs-llms
+        name: Cloudflare Developer Documentation (llms.txt, index par produit)
+        kind: reference
+        consult: 'curl -s https://developers.cloudflare.com/llms.txt (index), then <product>/llms.txt and the linked .md pages (workers, d1, turnstile, cloudflare-one)'
+        markers: ["developers.cloudflare.com"]
+        repo: cloudflare/cloudflare-docs
+        path: src/content/docs/workers/index.mdx
+        pin: e583c0102b46da175e77201ebe9b96c56a400e7a
+        license: CC-BY-4.0
+  python:
+    title: Python project tooling
+    files: ["pyproject.toml", "requirements.in", "requirements*.txt", "setup.cfg", "uv.lock"]
+    sources:
+      - id: trailofbits-modern-python
+        name: Trail of Bits, modern-python
+        kind: doctrine
+        consult: hermes skills inspect trailofbits/skills/plugins/modern-python/skills/modern-python
+        markers: ["trailofbits/skills", "modern-python"]
+        repo: trailofbits/skills
+        path: plugins/modern-python/skills/modern-python/SKILL.md
+        pin: bb5c353abc393865238f5518a38b687c1f206e40
+        license: CC-BY-SA-4.0
+  linux:
+    title: Linux server administration (disk, performance, backup; solo, agent-first, minimal maintenance)
+    files: ["/etc/*", "*.service", "*.timer", "*.conf"]
+    sources:
+      - id: ubuntu-server-docs
+        name: Ubuntu Server documentation (storage, backups, observability, logging)
+        kind: reference
+        consult: 'curl -s https://documentation.ubuntu.com/server/llms.txt (index), then the linked .md pages'
+        markers: ["ubuntu.com/server/docs", "documentation.ubuntu.com/server"]
+        license: CC-BY-SA-3.0
+      - id: use-method-linux
+        name: USE Method, Linux performance checklist (utilization, saturation, errors per resource)
+        kind: reference
+        consult: https://www.brendangregg.com/USEmethod/use-linux.html
+        license: unverified (link only)
+        markers: ["USEmethod", "use-linux"]
+      - id: systemd-man
+        name: systemd manual pages (journald.conf, tmpfiles.d, timers, systemd-oomd, resource-control)
+        kind: reference
+        consult: https://www.freedesktop.org/software/systemd/man/latest/ (or `man <page>` on the host)
+        markers: ["freedesktop.org/software/systemd", "journald.conf"]
+        repo: systemd/systemd
+        license: LGPL-2.1-or-later
+  ci-github:
+    title: GitHub Actions workflows (solo developer, agent-first, minimal maintenance)
+    files: [".github/workflows/*.yml", ".github/workflows/*.yaml", ".github/actions/*/action.yml", ".github/dependabot.yml"]
+    sources:
+      - id: gh-workflow-syntax
+        name: GitHub Docs, Workflow syntax (permissions, concurrency, timeout-minutes, paths)
+        kind: reference
+        consult: 'curl -s "https://docs.github.com/api/article?pathname=/en/actions/reference/workflows-and-actions/workflow-syntax" (JSON, champ body)'
+        markers: ["workflow-syntax"]
+        repo: github/docs
+        path: content/actions/reference/workflows-and-actions/workflow-syntax.md
+        license: CC-BY-4.0
+        pin: 28d27064d49fe856efee59fbaa017c0c0d4aa2ff
+      - id: gh-required-status-checks
+        name: GitHub Docs, Troubleshooting required status checks (path filters leave a check pending)
+        kind: reference
+        consult: 'curl -s "https://docs.github.com/api/article?pathname=/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks"'
+        markers: ["required-status-checks"]
+        repo: github/docs
+        path: content/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks.md
+        license: CC-BY-4.0
+        pin: 1e2b8ffbfec757f2e12bd917ca4cbf21268b18f1
+      - id: actionlint
+        name: actionlint, workflow linter (syntax, expressions, shellcheck); one binary, file:line output
+        kind: tool
+        consult: 'actionlint -color; rules: https://github.com/rhysd/actionlint/blob/main/docs/checks.md'
+        markers: ["actionlint"]
+        repo: rhysd/actionlint
+        path: docs/checks.md
+        license: MIT
+        pin: 3868e1042b733145b28e4c8a7d74ec987a921de6
+  design-ux:
+    title: Design and UX (user journeys, usability, interfaces, visual and system design)
+    topics: ["ux", "ui", "usability", "utilisabilité", "ergonomie", "interface", "parcours utilisateur", "onboarding", "design produit", "design system", "design visuel", "design d'interface", "charte graphique", "identité visuelle", "typographie", "contraste", "hiérarchie visuelle", "composant ui", "wireframe", "maquette", "heuristique"]
+    sources:
+      - id: nng
+        name: Nielsen Norman Group (NN/g)
+        kind: reading
+        consult: 'curl -sL https://www.nngroup.com/feed/rss/ (recent); search: https://www.nngroup.com/search/?q=<words>; read the article, cite title and link'
+        markers: ["nngroup.com"]
+        feed: https://www.nngroup.com/feed/rss/
+        links:
+          - {title: "10 Usability Heuristics for User Interface Design", url: "https://www.nngroup.com/articles/ten-usability-heuristics/"}
+          - {title: "Usability 101: Introduction to Usability", url: "https://www.nngroup.com/articles/usability-101-introduction-to-usability/"}
+        # Content under NN/g copyright: read and link only, copy no rule.
+        license: proprietary
+      - id: lukew
+        name: LukeW, Digital Product Design + Strategy
+        kind: reading
+        consult: 'curl -sL https://www.lukew.com/ff/rss.xml (recent); search: https://www.lukew.com/ff/search.asp?q=<words>; read the entry, cite title and link'
+        markers: ["lukew.com"]
+        feed: https://www.lukew.com/ff/rss.xml
+        license: proprietary
+  docker:
+    title: Docker and Compose (Dockerfile, compose.yaml, builds, destructive commands)
+    files: ["compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml", "Dockerfile", "*.dockerfile", ".dockerignore"]
+    topics: ["docker", "dockerfile", "docker-compose", "compose.yaml", "compose.yml", "dockerignore", "healthcheck"]
+    sources:
+      - id: docker-compose-patterns
+        name: Docker skills, compose-patterns (services, healthchecks, volumes, destructive commands)
+        kind: doctrine
+        consult: hermes skills inspect docker/skills/skills/docker-compose-patterns
+        markers: ["docker/skills/skills/docker-compose-patterns"]
+        repo: docker/skills
+        path: skills/docker-compose-patterns/SKILL.md
+        pin: 19943770ff36bcc38582d7df221e9c3679072705
+        license: Apache-2.0
+      - id: docker-build-strategies
+        name: Docker skills, build-strategies (Dockerfile, caching, hardening)
+        kind: doctrine
+        consult: hermes skills inspect docker/skills/skills/docker-build-strategies
+        markers: ["docker/skills/skills/docker-build-strategies"]
+        repo: docker/skills
+        path: skills/docker-build-strategies/SKILL.md
+        pin: 19943770ff36bcc38582d7df221e9c3679072705
+        license: Apache-2.0
+      - id: docker-docs
+        name: Docker Docs (Compose reference, build, security)
+        kind: reference
+        consult: 'curl -s https://docs.docker.com/llms.txt (index), then the linked .md pages'
+        markers: ["docs.docker.com"]
+        repo: docker/docs
+        path: content/manuals/compose
+        pin: 66ec18ab6fa8f77c41f236b2925ca47207d60cd7
+        license: Apache-2.0
+  sqlite:
+    title: SQLite (strategy and administration of local databases; WAL, PRAGMA settings, backup, schema integrity; solo, agent-first)
+    topics: ["sqlite", "sqlite3", "wal_checkpoint", "journal_mode", "vacuum into", "busy_timeout", "strict table", "pragma optimize"]
+    sources:
+      - id: sqlite-docs
+        name: SQLite documentation (when to use, limits, PRAGMA, WAL, Online Backup API, VACUUM INTO, STRICT tables, foreign keys, How To Corrupt)
+        kind: reference
+        consult: 'curl -s https://sqlite.org/pragma.html (settings), https://sqlite.org/wal.html (WAL, checkpoints), https://sqlite.org/backup.html and https://sqlite.org/lang_vacuum.html (safe live copy), https://sqlite.org/whentouse.html and https://sqlite.org/limits.html (strategy), https://sqlite.org/stricttables.html and https://sqlite.org/foreignkeys.html (schema integrity), https://sqlite.org/howtocorrupt.html (hazards)'
+        markers: ["sqlite.org/pragma", "sqlite.org/wal.html", "sqlite.org/backup.html", "sqlite.org/lang_vacuum", "sqlite.org/whentouse", "sqlite.org/limits", "sqlite.org/stricttables", "sqlite.org/foreignkeys", "sqlite.org/howtocorrupt"]
+        license: Public-Domain
+        links:
+          - title: Appropriate Uses For SQLite
+            url: https://sqlite.org/whentouse.html
+          - title: Limits In SQLite
+            url: https://sqlite.org/limits.html
+          - title: PRAGMA statements
+            url: https://sqlite.org/pragma.html
+          - title: Write-Ahead Logging (incl. WAL-reset bug)
+            url: https://sqlite.org/wal.html
+          - title: SQLite Online Backup API
+            url: https://sqlite.org/backup.html
+          - title: VACUUM (VACUUM INTO)
+            url: https://sqlite.org/lang_vacuum.html
+          - title: STRICT Tables
+            url: https://sqlite.org/stricttables.html
+          - title: SQLite Foreign Key Support
+            url: https://sqlite.org/foreignkeys.html
+          - title: How To Corrupt An SQLite Database File
+            url: https://sqlite.org/howtocorrupt.html
+      - id: python-sqlite3
+        name: Python documentation, sqlite3 module (transactions, autocommit, connection context manager, backup)
+        kind: reference
+        consult: 'curl -s https://docs.python.org/3/library/sqlite3.html'
+        markers: ["docs.python.org/3/library/sqlite3", "library/sqlite3"]
+        repo: python/cpython
+        path: Doc/library/sqlite3.rst
+        pin: 6ffa102ad71dc70be5ff349dc26770632325bb4c
+        license: PSF-2.0 (docs; code examples under Zero-Clause BSD)
