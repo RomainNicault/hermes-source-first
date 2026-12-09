@@ -210,6 +210,16 @@ class Journal(unittest.TestCase):
                          [("reminder", "front-web", None), ("consult", "front-web", "modern-web-guidance")])
         self.assertNotIn("SECRET", self.path.read_text())
 
+    def test_usage_counts_topic_hints_as_reminders(self):
+        import time
+        now = time.time()
+        es.journal.record(self.path, "hint", "h1", "sqlite", now=now - 3600)
+        es.journal.record(self.path, "reminder", "r1", "sqlite", now=now - 3600)
+        es.journal.record(self.path, "hint", "r1", "sqlite", now=now - 3600)
+        rep = es.journal.usage(self.data, es.journal.read(self.path), 90, now=now)
+        row = next(s for s in rep["sources"] if s["domain"] == "sqlite")
+        self.assertEqual(row["reminded_sessions"], 2)
+
     def test_usage_counts_sessions_and_keeps_zero_sources(self):
         now = 1_000_000_000
         for sid in ("s1", "s2"):

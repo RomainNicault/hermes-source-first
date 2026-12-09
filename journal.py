@@ -65,7 +65,7 @@ def usage(data: dict[str, Any], rows: list[dict[str, Any]], days: int,
     recent = [r for r in rows if r["ts"] >= cutoff]
     sources = []
     for dom, spec in sorted(data.get("domains", {}).items()):
-        reminders = {r["session"] for r in recent if r["event"] == "reminder" and r.get("domain") == dom}
+        reminders = {r["session"] for r in recent if r["event"] in ("reminder", "hint") and r.get("domain") == dom}
         for src in spec.get("sources", []):
             sess = {r["session"] for r in recent
                     if r["event"] == "consult" and r.get("domain") == dom and r.get("source") == src.get("id")}
@@ -79,5 +79,5 @@ def usage(data: dict[str, Any], rows: list[dict[str, Any]], days: int,
 def render(report: dict[str, Any]) -> str:
     lines = [f"Journal: {report['journal_days']} days of history; window {report['days']} days"]
     for s in report["sources"]:
-        lines.append(f"{s['sessions']:>4}  {s['domain']}/{s['id']}  (domain sessions reminded: {s['reminded_sessions']})")
+        lines.append(f"{s['sessions']:>4}  {s['domain']}/{s['id']}  (domain sessions reminded or hinted: {s['reminded_sessions']})")
     return "\n".join(lines)
