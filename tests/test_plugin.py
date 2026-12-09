@@ -178,6 +178,18 @@ class Publication(unittest.TestCase):
             drift._probe("file:///etc/passwd")
 
 
+class Reviewed(unittest.TestCase):
+    def test_untracked_source_goes_stale_after_review_window(self):
+        import datetime
+        src = {"id": "p", "kind": "reference", "consult": "curl -s https://example.org/x", "markers": ["example.org"]}
+        data = {"domains": {"d": {"title": "D", "sources": [dict(src, reviewed="2026-01-01"), dict(src, id="q", reviewed=datetime.date(2026, 11, 1)), dict(src, id="r")]}}}
+        rows = {r["id"]: r for r in drift.check(data, today=datetime.date(2026, 12, 9))}
+        self.assertEqual(rows["p"]["status"], "stale")
+        self.assertIn("2026-01-01", rows["p"]["error"])
+        self.assertEqual(rows["q"]["status"], "untracked")
+        self.assertEqual(rows["r"]["status"], "untracked")
+
+
 class Drift(unittest.TestCase):
     def test_statuses(self):
         pin = "b" * 40

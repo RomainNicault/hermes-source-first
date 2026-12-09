@@ -8,6 +8,7 @@ Reading probes accept https:// URLs only.
 """
 from __future__ import annotations
 
+import datetime
 import json
 import os
 import re
@@ -78,8 +79,28 @@ def check_reading(src: dict[str, Any], probe: Probe) -> tuple[str, str]:
     return ("broken", "; ".join(broken)[:200]) if broken else ("current", "")
 
 
-def check(data: dict[str, Any], fetch: Fetch = _fetch, probe: Probe = _probe) -> list[dict[str, Any]]:
-    """One row per source: status current | drift | unpinned | untracked | error."""
+STALE_DAYS = 180
+
+
+def _stale(src: dict[str, Any], row: dict[str, Any], today: datetime.date) -> None:
+    """A source with no upstream signal goes stale when its `reviewed` date is older than STALE_DAYS."""
+    rev = src.get("reviewed")
+    if not rev or row["status"] not in ("current", "untracked"):
+        return
+    try:
+        day = rev if isinstance(rev, datetime.date) else datetime.date.fromisoformat(str(rev))
+    except ValueError:
+        row["status"], row["error"] = "error", f"reviewed: not a date ({rev})"
+        return
+    age = (today - day).days
+    if age > STALE_DAYS:
+        row["status"], row["error"] = "stale", f"reviewed {day.isoformat()}, {age} days ago"
+
+
+def check(data: dict[str, Any], fetch: Fetch = _fetch, probe: Probe = _probe,
+          today: datetime.date | None = None) -> list[dict[str, Any]]:
+    """One row per source: status current | drift | unpinned | untracked | stale | broken | error."""
+    today = today or datetime.date.today()
     rows = []
     for domain, dom in sorted(data.get("domains", {}).items()):
         for src in dom.get("sources", []):
@@ -105,6 +126,7 @@ def check(data: dict[str, Any], fetch: Fetch = _fetch, probe: Probe = _probe) ->
                 except Exception as exc:  # network, rate limit, renamed path
                     row["status"] = "error"
                     row["error"] = f"{type(exc).__name__}: {exc}"[:200]
+            _stale(src, row, today)
             rows.append(row)
     return rows
 

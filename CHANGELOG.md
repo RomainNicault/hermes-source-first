@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0
+
+- Source evaluation grid in `CONTRIBUTING.md`: four gates (authority, agent access, right to use, generic), then ranking (recency, tracking, LLM format, coverage, density).
+- `reviewed:` date for sources with no repository and no feed; `check` reports them `stale` after 180 days. The 22 such sources added in 0.7.0 are dated.
+
 ## 0.7.0
 
 Starter catalog built around what Hermes users do every day. Nine new domains:

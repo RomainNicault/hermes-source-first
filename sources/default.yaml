@@ -8,6 +8,7 @@
 #   reference - standard or guide used to audit and to compare local rules
 #   reading   - articles with no agent package (feed, search URL, links)
 # pin: commit of `path` in `repo` last reviewed; `hermes source-first check` reports drift.
+# reviewed: date a source with no repo and no feed was last read; `check` reports it stale after 180 days.
 version: 1
 domains:
   front-web:
@@ -328,6 +329,7 @@ domains:
       markers:
       - hermes-agent.nousresearch.com/docs/llms.txt
       license: unverified (link only)
+      reviewed: 2026-12-09
     - id: hermes-agent-skill
       name: Nous Research, Hermes Agent official skill
       kind: doctrine
@@ -398,6 +400,7 @@ domains:
       - anthropic.com/engineering/building-effective-agents
       - anthropic.com/engineering/effective-context-engineering-for-ai-agents
       license: unverified (link only)
+      reviewed: 2026-12-09
     - id: openai-prompt-engineering
       name: OpenAI, prompt engineering guide
       kind: reference
@@ -405,6 +408,7 @@ domains:
       markers:
       - platform.openai.com/docs/guides/prompt-engineering
       license: unverified (link only)
+      reviewed: 2026-12-09
   llm-providers:
     title: LLM provider APIs, model selection and pricing
     files: []
@@ -425,6 +429,7 @@ domains:
       markers:
       - platform.claude.com/llms.txt
       license: unverified (link only)
+      reviewed: 2026-12-09
     - id: openai-api-docs
       name: OpenAI API guides and endpoint reference
       kind: reference
@@ -432,6 +437,7 @@ domains:
       markers:
       - developers.openai.com/api/llms.txt
       license: unverified (link only)
+      reviewed: 2026-12-09
     - id: gemini-api-docs
       name: Google Gemini API and AI Studio documentation
       kind: reference
@@ -439,6 +445,7 @@ domains:
       markers:
       - aistudio.google.com/llms.txt
       license: unverified (link only)
+      reviewed: 2026-12-09
     - id: openrouter-api-docs
       name: OpenRouter documentation and API reference
       kind: reference
@@ -446,6 +453,7 @@ domains:
       markers:
       - openrouter.ai/docs/llms.txt
       license: unverified (link only)
+      reviewed: 2026-12-09
   agent-security:
     title: Autonomous AI agent security (prompt injection, credentials, tool permissions, exfiltration)
     files: []
@@ -527,6 +535,7 @@ domains:
       markers:
       - developers.google.com/workspace/guides/workspace-cli
       license: unverified (link only)
+      reviewed: 2026-12-09
     - id: google-oauth-scopes
       name: Google OAuth 2.0 scopes for Google APIs
       kind: reference
@@ -534,6 +543,7 @@ domains:
       markers:
       - developers.google.com/identity/protocols/oauth2/scopes
       license: unverified (link only)
+      reviewed: 2026-12-09
     - id: microsoft-graph-docs
       name: Microsoft Graph documentation (overview, REST API and permissions)
       kind: reference
@@ -593,6 +603,7 @@ domains:
       markers:
       - rfc-editor.org/rfc/rfc9309
       license: unverified (link only)
+      reviewed: 2026-12-09
   social-platforms:
     title: Social platform publishing and automation (X, LinkedIn, Reddit, Instagram)
     files: []
@@ -619,6 +630,7 @@ domains:
       - docs.x.com/developer-terms/policy.md
       - docs.x.com/x-api/llms.txt
       license: unverified (link only)
+      reviewed: 2026-12-09
     - id: linkedin-policies-api
       name: LinkedIn community and automation policies and Marketing API documentation
       kind: reference
@@ -628,6 +640,7 @@ domains:
       - linkedin.com/help/linkedin/answer/a1341387
       - learn.microsoft.com/en-us/linkedin/marketing/
       license: unverified (link only)
+      reviewed: 2026-12-09
     - id: reddit-data-api-terms
       name: Reddit Data API Terms and Reddit Rules
       kind: reference
@@ -636,6 +649,7 @@ domains:
       - redditinc.com/policies/data-api-terms
       - redditinc.com/policies/reddit-rules
       license: unverified (link only)
+      reviewed: 2026-12-09
     - id: meta-instagram-policy
       name: Meta Developer Policies and Instagram Platform overview and documentation index
       kind: reference
@@ -645,6 +659,7 @@ domains:
       - developers.facebook.com/documentation/instagram-platform/overview
       - developers.facebook.com/documentation/instagram-platform/llms.txt
       license: unverified (link only)
+      reviewed: 2026-12-09
   email-outreach:
     title: Email outreach (deliverability, authentication, unsubscribe and compliance)
     files: []
@@ -671,6 +686,7 @@ domains:
       markers:
       - support.google.com/a/answer/81126
       license: unverified (link only)
+      reviewed: 2026-12-09
     - id: yahoo-sender-best-practices
       name: Yahoo Sender Hub, sender requirements and recommendations
       kind: reference
@@ -678,6 +694,7 @@ domains:
       markers:
       - senders.yahooinc.com/best-practices
       license: unverified (link only)
+      reviewed: 2026-12-09
     - id: ietf-rfc8058
       name: IETF RFC 8058, one-click unsubscribe for mailing lists
       kind: reference
@@ -685,6 +702,7 @@ domains:
       markers:
       - rfc-editor.org/rfc/rfc8058
       license: unverified (link only)
+      reviewed: 2026-12-09
     - id: cnil-electronic-prospecting
       name: CNIL, electronic direct marketing guidance (France)
       kind: reference
@@ -692,6 +710,7 @@ domains:
       markers:
       - cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique
       license: unverified (link only)
+      reviewed: 2026-12-09
     - id: us-code-can-spam
       name: US House Office of the Law Revision Counsel, CAN-SPAM Act section 7704 (United States)
       kind: reference
@@ -699,6 +718,7 @@ domains:
       markers:
       - uscode.house.gov/us/usc/t15/s7704
       license: unverified (link only)
+      reviewed: 2026-12-09
   content-seo:
     title: Search-friendly web content (quality, AI, spam and structured data)
     files: []
@@ -722,6 +742,7 @@ domains:
       - creating-helpful-content
       - using-gen-ai-content
       license: CC-BY-4.0
+      reviewed: 2026-12-09
     - id: google-spam-policies
       name: Google Search Central, spam policies including scaled content abuse
       kind: reference
@@ -729,6 +750,7 @@ domains:
       markers:
       - search/docs/essentials/spam-policies
       license: CC-BY-4.0
+      reviewed: 2026-12-09
     - id: google-structured-data
       name: Google Search Central, structured data general guidelines
       kind: reference
@@ -736,6 +758,7 @@ domains:
       markers:
       - structured-data/sd-policies
       license: CC-BY-4.0
+      reviewed: 2026-12-09
     - id: google-search-central-blog
       name: Google Search Central Blog, Search announcements and guidance
       kind: reading

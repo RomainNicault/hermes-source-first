@@ -2,17 +2,30 @@
 
 The starter catalog (`sources/default.yaml`) is meant to grow with the people who use it. If there is a source that every agent in your field should use before its own memory, add it.
 
-## What gets in
+## How a source is judged
 
-A source joins the starter catalog when it meets all of these:
+Quality first, format second: an official HTML page beats a third-party `llms.txt`.
 
-1. **Maintained by an authority**: the vendor of the product, a standards body, or a recognized expert in the field. No aggregators, no unofficial mirrors, no SEO content.
-2. **Usable by an agent**: there is a concrete way to query it from a terminal: a search CLI, an `llms.txt` or Markdown docs, an expert skill readable with `hermes skills inspect`, or an RSS/Atom feed plus a search URL.
-3. **Generic**: useful to many users of the domain, not tied to one project or company setup. Project-specific sources belong in your own `sources_file`.
-4. **License stated**: the source's license or terms, or `unverified (link only)`. The plugin points to sources, it never copies them.
-5. **Kept alive**: if it has a git repository, pin the commit you reviewed so `hermes source-first check` can report upstream changes.
+**Gates.** A source that fails one of these stays out.
 
-A new domain is welcome when it comes with at least one source that meets these rules.
+| Gate | Question |
+|---|---|
+| Authority | Is it published by the vendor of the thing, a standards body, or a recognized expert in the field? No aggregators, unofficial mirrors or SEO content. |
+| Agent access | Can an agent read it from a terminal, without a browser, a login or a bot-wall workaround? A page that answers 403 to `curl` fails. |
+| Right to use | Can it at least be read and cited? State the license or terms, or `unverified (link only)`. The plugin points to sources; it never copies them. |
+| Generic | Is it useful to many users of the domain, not tied to one project or company setup? Project-specific sources belong in your own `sources_file`. |
+
+**Ranking.** Among sources that pass, prefer the one that scores better on:
+
+| Criterion | Strong | Weak |
+|---|---|---|
+| Recency | Current version, updated this year | Undated page |
+| Tracking | Git repository we can pin, or an RSS/Atom feed | No change signal (then set `reviewed:`) |
+| LLM format | Search CLI, `llms.txt`, Markdown, a vendor skill | Heavy HTML; JavaScript required |
+| Coverage | Answers the real questions of the domain | Generalities |
+| Density | A focused page or cheat sheet | A portal home page |
+
+Two to four sources per domain: the best ones, not every good one. A new domain is welcome when it comes with at least one source that passes the gates.
 
 ## Template
 
@@ -32,6 +45,7 @@ domains:
         path: path/in/repo.md      # required with repo
         pin: <40-hex commit you reviewed>  # required with repo
         license: Apache-2.0        # or proprietary, or "unverified (link only)"
+        reviewed: 2026-12-09       # sources with no repo and no feed: date you last read it; `check` reports `stale` after 180 days
         # reading sources only:
         # feed: https://example.org/feed.xml
         # links:

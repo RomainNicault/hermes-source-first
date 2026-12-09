@@ -83,7 +83,7 @@ Installing every vendor skill bloats the skill index, and most installed skills 
 | Bundled skill `source-first:consult` | How to query each kind of source. Plugin skills are not listed in the skill index, so it costs nothing until loaded. |
 | `/refs <domain>` | Lists a domain's sources and the command to run. |
 | `hermes source-first list \| show <domain>` | Same listing from the agent's terminal. |
-| `hermes source-first check [--json]` | Compares pinned sources with upstream and reports drift, so you know when a rule you distilled has changed. |
+| `hermes source-first check [--json]` | Compares pinned sources with upstream and reports drift, so you know when a rule you distilled has changed. Sources with no repository carry a `reviewed:` date and turn `stale` after 180 days. |
 | `hermes source-first usage [--days N]` | Which sources your sessions consulted, and how many sessions of each domain were reminded or hinted, from a local journal. An estimate: it counts consultation markers in tool arguments, not successful reads, and sources sharing a repository can be credited together. |
 
 The `hermes source-first` subcommands are not registered when `plugins.isolation: host` is set; use `/refs <domain>` or the bundled skill instead.
