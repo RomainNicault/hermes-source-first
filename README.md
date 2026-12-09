@@ -2,26 +2,35 @@
 
 ![Source First](assets/banner.png)
 
-**Your model learned the web platform, Cloudflare and Python tooling a year ago. Source First makes your Hermes agent check the official guidance before it writes.**
+**Give your Hermes agent the expert sources it should draw on first, domain by domain: in every session, and whenever it writes a skill.**
 
 ```bash
 hermes plugins install source-first
 ```
 
-Models write code from memory, and memory ages: deprecated APIs, last year's config keys, a JavaScript workaround for something the browser now does natively. Browser teams, vendors and standards bodies now publish guidance built for agents. Source First sends your agent to it at the moment that matters: right before it writes a file.
+Source First is a platform, not a fixed list. It keeps a catalog of expert sources per domain (vendor guidance, standards, recognized experts), tells your agent to use them before its own memory, and reminds it at the right moment. It ships with a starter catalog. You shape it to your own domains, and the community grows it.
 
-## Before and after
+## How the value builds up
 
-In a test session, the agent was asked for a modal that closes when the user clicks outside it.
+| Layer | Who shapes it | Where |
+|---|---|---|
+| Starter catalog | This repository and its contributors | `sources/default.yaml` |
+| Your catalog | You: add domains and sources, drop what you don't use, pin the versions you reviewed | One or more YAML files (`sources_file`) |
+| Your agent | Draws on your catalog first, cites what it used | Prompt index, bundled skill, reminders |
 
-- **Without Source First**, it wrote the classic JavaScript workaround from memory.
-- **With Source First**, its first write to an `.html` file triggered a reminder. It queried Modern Web Guidance (Chrome, Edge, Firefox and MDN), then used the platform feature, with a fallback for browsers that lack it:
+The plugin is the same for everyone. What your agent gains depends on the catalog you give it.
+
+## What your agent does with it
+
+**In a session.** Before it relies on memory in a covered domain, the agent queries the source: a search CLI, hosted docs, or a vendor's expert skill read without installing it. It applies what fits your project and cites the source.
+
+For example, asked for a modal that closes on an outside click, an agent working from memory wrote the classic JavaScript workaround. With the Source First reminder on, its first write to an `.html` file triggered a reminder; it queried Modern Web Guidance (Chrome, Edge, Firefox and MDN) and used the platform feature, with a fallback for browsers that lack it:
 
 ```html
 <dialog id="menu" closedby="any">…</dialog>
 ```
 
-No prompt change, no extra instruction from the user.
+**When it writes or revises a skill.** The agent compares the rule it is about to write with the expert source, keeps what fits your environment, and records the source's repository, path and commit next to the distilled rule. Your skills stay short and grounded, and `hermes source-first check` tells you when an upstream source changed under a rule you distilled.
 
 ## In action
 
@@ -29,9 +38,9 @@ No prompt change, no extra instruction from the user.
 ![Sources of a domain](assets/shot-2-refs.png)
 ![Drift check](assets/shot-3-drift.png)
 
-## Sources you can trust
+## Starter catalog
 
-A source enters the default catalog only if a vendor, a standards body or a recognized expert maintains it:
+A source enters the starter catalog only if a vendor, a standards body or a recognized expert maintains it:
 
 | Domain | Sources |
 |---|---|
@@ -45,7 +54,11 @@ A source enters the default catalog only if a vendor, a standards body or a reco
 | SQLite | sqlite.org (PRAGMA, WAL, backup, STRICT tables); Python `sqlite3` docs |
 | UX and design | Nielsen Norman Group; Luke Wroblewski |
 
-Add your own sources or pin the versions you reviewed in one YAML file (see [Configure](#configure)).
+Make it yours in one YAML file: see [Configure](#configure).
+
+## Contribute a source
+
+Know a source every agent in your field should use first? Add it to `sources/default.yaml` with a pull request. A new domain is welcome too. [CONTRIBUTING.md](CONTRIBUTING.md) gives the admission criteria and a template; it takes a few minutes.
 
 ## Why a plugin, not more skills
 

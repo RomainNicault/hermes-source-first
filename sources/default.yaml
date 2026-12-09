@@ -1,10 +1,12 @@
-# Default catalog of expert sources, per domain.
+# Starter catalog of expert sources, per domain.
 # Users extend or override it with their own file (setting `sources_file`).
+# Contributions welcome: see CONTRIBUTING.md for admission criteria and the entry template.
 #
 # kind:
 #   tool      - queried at each real question (search/retrieve CLI, docs service)
 #   doctrine  - read without installing, then distilled by selection into local skills
 #   reference - standard or guide used to audit and to compare local rules
+#   reading   - articles with no agent package (feed, search URL, links)
 # pin: commit of `path` in `repo` last reviewed; `hermes source-first check` reports drift.
 version: 1
 domains:
