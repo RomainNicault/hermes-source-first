@@ -102,6 +102,7 @@ def check(data: dict[str, Any], fetch: Fetch = _fetch, probe: Probe = _probe,
     """One row per source: status current | drift | unpinned | untracked | stale | broken | error."""
     today = today or datetime.date.today()
     rows = []
+    limited = False
     for domain, dom in sorted(data.get("domains", {}).items()):
         for src in dom.get("sources", []):
             row = {"domain": domain, "id": src.get("id"), "repo": src.get("repo"),
@@ -117,6 +118,8 @@ def check(data: dict[str, Any], fetch: Fetch = _fetch, probe: Probe = _probe,
             else:
                 url = API.format(repo=src["repo"], path=urllib.parse.quote(src["path"]))
                 try:
+                    if limited:
+                        raise RuntimeError("skipped: GitHub API rate limit reached; set GITHUB_TOKEN or GH_TOKEN")
                     body = fetch(url)
                     head = body[0]["sha"] if isinstance(body, list) and body else None
                     if not head:
@@ -125,7 +128,11 @@ def check(data: dict[str, Any], fetch: Fetch = _fetch, probe: Probe = _probe,
                     row["status"] = "current" if head.startswith(src["pin"]) else "drift"
                 except Exception as exc:  # network, rate limit, renamed path
                     row["status"] = "error"
-                    row["error"] = f"{type(exc).__name__}: {exc}"[:200]
+                    if getattr(exc, "code", None) in (403, 429) and "rate limit" in str(exc).lower():
+                        limited = True
+                        row["error"] = "GitHub API rate limit reached; set GITHUB_TOKEN or GH_TOKEN"
+                    else:
+                        row["error"] = f"{type(exc).__name__}: {exc}"[:200]
             _stale(src, row, today)
             rows.append(row)
     return rows

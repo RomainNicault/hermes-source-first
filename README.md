@@ -122,6 +122,7 @@ domains:
 ## Network and data
 
 - The plugin itself uses the network only in `hermes source-first check`: one HTTPS GET to `api.github.com` per pinned source, and one HTTPS GET per `reading` feed and cited link (default catalog: NN/g, LukeW, sqlite.org, docs.python.org, simonwillison.net; plus any URL in your `sources_file`). Non-HTTPS URLs are refused.
+- Anonymous GitHub API access allows 60 calls per hour, and the starter catalog pins about 40 sources: set a token if you run `check` more than once an hour or add many pinned sources.
 - Optional GitHub token: `check` sends `GITHUB_TOKEN` or `GH_TOKEN` to `api.github.com` only when Hermes exposes it to the active agent (higher rate limit). Authenticated requests never follow redirects; outside Hermes the check is anonymous. No credential file is read.
 - The plugin runs no command itself. It proposes commands that the agent runs through Hermes's normal tools and approvals. Some download and execute third-party code: `npx modern-web-guidance@latest`, `npx -y ctx7@latest`, the `cf` CLI. Commit pins only detect upstream drift; they do not freeze the npm packages or documents an agent reads.
 - Local reads: the bundled catalog and the YAML files named in `sources_file`.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1
+
+- `check` stops calling the GitHub API at the first rate-limit answer and marks the remaining pinned sources with one clear message (set `GITHUB_TOKEN` or `GH_TOKEN`). Anonymous access allows 60 calls per hour; the starter catalog pins about 40 sources.
+
 ## 0.8.0
 
 - Source evaluation grid in `CONTRIBUTING.md`: four gates (authority, agent access, right to use, generic), then ranking (recency, tracking, LLM format, coverage, density).

@@ -178,6 +178,21 @@ class Publication(unittest.TestCase):
             drift._probe("file:///etc/passwd")
 
 
+class RateLimit(unittest.TestCase):
+    def test_rate_limit_stops_further_github_calls(self):
+        import urllib.error
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            raise urllib.error.HTTPError(url, 403, "rate limit exceeded", {}, None)
+        src = {"kind": "doctrine", "consult": "x", "markers": ["x"], "repo": "o/r", "path": "p.md", "pin": "a" * 40}
+        data = {"domains": {"d": {"title": "D", "sources": [dict(src, id=f"s{i}") for i in range(5)]}}}
+        rows = drift.check(data, fetch=fetch)
+        self.assertEqual(len(calls), 1)
+        self.assertTrue(all(r["status"] == "error" for r in rows))
+        self.assertIn("GITHUB_TOKEN", rows[-1]["error"])
+
+
 class Reviewed(unittest.TestCase):
     def test_untracked_source_goes_stale_after_review_window(self):
         import datetime
