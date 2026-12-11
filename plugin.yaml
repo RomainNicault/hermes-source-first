@@ -1,5 +1,5 @@
 name: source-first
-version: 0.8.1
+version: 0.9.0
 manifest_version: 2
 api_version: 1
 requires_hermes: ">=1.0.0"
@@ -29,4 +29,4 @@ config_schema:
   journal_file:
     type: str
     default: ""
-    description: "Usage journal (JSON lines, ids only). Empty: $HERMES_HOME/source-first/journal.jsonl; `off` disables it. Read with `hermes source-first usage`."
+    description: "Usage journal (JSON lines, ids only). Empty: <hermes home>/plugin-data/source-first/journal.jsonl (active profile); `off` disables it. Read with `hermes source-first usage`."

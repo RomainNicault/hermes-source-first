@@ -18,7 +18,7 @@ domains:
       - id: modern-web-guidance
         name: Modern Web Guidance (Chrome, Edge, Firefox, MDN)
         kind: tool
-        consult: 'npx -y modern-web-guidance@latest search "<2-5 English words, one capability>" then npx -y modern-web-guidance@latest retrieve "<id>"'
+        consult: 'npx -y modern-web-guidance@1.0.4 search "<2-5 English words, one capability>" then npx -y modern-web-guidance@1.0.4 retrieve "<id>"'
         markers: ["modern-web-guidance"]
         repo: GoogleChrome/modern-web-guidance
         path: skills/modern-web-guidance/SKILL.md
@@ -50,7 +50,7 @@ domains:
       - id: context7
         name: Context7 (Upstash)
         kind: tool
-        consult: 'npx ctx7@latest library <name> "<question>" then npx ctx7@latest docs <libraryId> "<question>"'
+        consult: 'npx ctx7@0.13.3 library <name> "<question>" then npx ctx7@0.13.3 docs <libraryId> "<question>"'
         markers: ["ctx7", "context7"]
         repo: upstash/context7
         path: skills/find-docs/SKILL.md

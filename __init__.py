@@ -31,7 +31,7 @@ MODES = ("block", "warn", "off")
 class Guard:
     """Per-session memory: domains consulted, domains already reminded."""
 
-    def __init__(self, data: dict[str, Any], mode: str = "warn", journal_path: Optional[Path] = None):
+    def __init__(self, data: dict[str, Any], mode: str = "warn", journal_path: Any = None):
         self.data = data
         self.journal_path = journal_path
         self._logged: dict[str, set[tuple[str, str]]] = {}

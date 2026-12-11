@@ -1,6 +1,6 @@
 """Registry of expert sources: load, merge, match files, render text.
 
-Pure logic, standard library plus PyYAML (shipped with Hermes). No network.
+Pure logic, standard library plus Hermes's YAML reader (`hermes_yaml`). No network.
 """
 from __future__ import annotations
 
@@ -11,14 +11,17 @@ import re
 from pathlib import Path
 from typing import Any, Iterable
 
-import yaml
+try:
+    from hermes_yaml import safe_load as _yaml_load  # Hermes's public YAML reader
+except ImportError:  # outside Hermes (tests, standalone use): PyYAML if installed
+    from yaml import safe_load as _yaml_load
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_FILE = HERE / "sources" / "default.yaml"
 
 
 def _read(path: Path) -> dict[str, Any]:
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = _yaml_load(path.read_text(encoding="utf-8")) or {}
     if not isinstance(data, dict) or not isinstance(data.get("domains", {}), dict):
         raise ValueError(f"{path}: expected a mapping with a 'domains' mapping")
     return data

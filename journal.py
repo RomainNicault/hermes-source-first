@@ -11,21 +11,52 @@ from pathlib import Path
 from typing import Any, Optional
 
 
-def default_path() -> Path:
-    home = os.environ.get("HERMES_HOME") or os.path.expanduser("~/.hermes")
-    return Path(home) / "source-first" / "journal.jsonl"
+NAME = "source-first"
+DEFAULT = "default"  # resolved at each use, so the journal follows the active profile
 
 
-def resolve(setting: str) -> Optional[Path]:
-    """`""` = default path, `"off"` = journal disabled."""
+def default_path() -> Optional[Path]:
+    """`<hermes home>/plugin-data/source-first/journal.jsonl`; None if no active home.
+
+    A journal left by 0.8 at `<hermes home>/source-first/journal.jsonl` is moved there once.
+    """
+    try:
+        from hermes_constants import get_hermes_home
+    except ImportError:  # outside Hermes (tests, standalone use)
+        return None
+    try:
+        from plugins.plugin_storage import plugin_data_dir
+        base = plugin_data_dir(NAME)
+    except ImportError:  # older Hermes without the plugin storage API
+        base = get_hermes_home() / "plugin-data" / NAME
+    except (FileNotFoundError, ValueError):  # active agent deleted or renamed
+        return None
+    path = base / "journal.jsonl"
+    legacy = get_hermes_home() / NAME / "journal.jsonl"
+    try:
+        if legacy.is_file() and not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(legacy, path)
+    except OSError:
+        pass
+    return path
+
+
+def resolve(setting: str):
+    """`""` = default path (resolved at each use), `"off"` = journal disabled."""
     if setting.strip().lower() == "off":
         return None
-    return Path(os.path.expanduser(setting)) if setting.strip() else default_path()
+    return Path(os.path.expanduser(setting)) if setting.strip() else DEFAULT
 
 
-def record(path: Optional[Path], event: str, session: str, domain: str,
+def target(path) -> Optional[Path]:
+    return default_path() if path == DEFAULT else path
+
+
+def record(path, event: str, session: str, domain: str,
            source: str = "", now: Optional[float] = None) -> None:
     """Append one line; a journal failure never reaches the agent."""
+    path = target(path)
     if path is None:
         return
     row = {"ts": int(now if now is not None else time.time()), "event": event,
@@ -43,7 +74,8 @@ def record(path: Optional[Path], event: str, session: str, domain: str,
         pass
 
 
-def read(path: Optional[Path]) -> list[dict[str, Any]]:
+def read(path) -> list[dict[str, Any]]:
+    path = target(path)
     if path is None or not path.is_file():
         return []
     rows = []

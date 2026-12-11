@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0
+
+- Works on a stock Hermes install: YAML is read with Hermes's public `hermes_yaml.safe_load` (PyYAML is only a fallback outside Hermes).
+- The usage journal moves to `<hermes home>/plugin-data/source-first/journal.jsonl`, resolved at each use through Hermes's plugin storage, so it follows the active profile. A 0.8 journal at `<hermes home>/source-first/journal.jsonl` is moved there once.
+- The recommended npm tools are pinned to an exact version (`modern-web-guidance@1.0.4`, `ctx7@0.13.3`) instead of `@latest`.
+
 ## 0.8.1
 
 - `check` stops calling the GitHub API at the first rate-limit answer and marks the remaining pinned sources with one clear message (set `GITHUB_TOKEN` or `GH_TOKEN`). Anonymous access allows 60 calls per hour; the starter catalog pins about 40 sources.

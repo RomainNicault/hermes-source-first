@@ -272,6 +272,55 @@ class Journal(unittest.TestCase):
         es.journal.record(None, "consult", "s", "d")
         es.journal.record(Path("/proc/nope/j.jsonl"), "consult", "s", "d")
 
+    def test_default_follows_active_hermes_home_and_moves_old_journal(self):
+        import types
+        homes = [Path(self.dir.name) / "a", Path(self.dir.name) / "b"]
+        current = {"home": homes[0]}
+        fake = types.ModuleType("hermes_constants")
+        fake.get_hermes_home = lambda: current["home"]
+        old = homes[0] / "source-first" / "journal.jsonl"
+        old.parent.mkdir(parents=True)
+        old.write_text('{"ts": 1, "event": "consult", "session": "s", "domain": "d"}\n')
+        saved = {k: sys.modules.get(k) for k in ("hermes_constants", "plugins", "plugins.plugin_storage")}
+        sys.modules.update({"hermes_constants": fake, "plugins": None, "plugins.plugin_storage": None})
+        try:
+            path = es.journal.resolve("")
+            self.assertEqual(len(es.journal.read(path)), 1)  # 0.8 journal moved, not lost
+            self.assertFalse(old.exists())
+            current["home"] = homes[1]
+            es.journal.record(path, "hint", "s2", "d")
+        finally:
+            for k, v in saved.items():
+                if v is None:
+                    sys.modules.pop(k, None)
+                else:
+                    sys.modules[k] = v
+        self.assertTrue((homes[0] / "plugin-data" / "source-first" / "journal.jsonl").is_file())
+        self.assertTrue((homes[1] / "plugin-data" / "source-first" / "journal.jsonl").is_file())
+
+
+class StockHermes(unittest.TestCase):
+    def test_catalog_loads_with_hermes_yaml_and_without_pyyaml(self):
+        import types
+        import yaml as parser  # stands in for the parser behind hermes_yaml
+        calls = []
+        fake = types.ModuleType("hermes_yaml")
+        fake.safe_load = lambda text: calls.append(1) or parser.safe_load(text)
+        saved = {k: sys.modules.get(k) for k in ("yaml", "hermes_yaml")}
+        sys.modules.update({"yaml": None, "hermes_yaml": fake})
+        try:
+            spec = importlib.util.spec_from_file_location("source_first_registry_stock", ROOT / "registry.py")
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            self.assertIn("front-web", mod.load()["domains"])
+            self.assertTrue(calls)
+        finally:
+            for k, v in saved.items():
+                if v is None:
+                    sys.modules.pop(k, None)
+                else:
+                    sys.modules[k] = v
+
 
 class Registration(unittest.TestCase):
     class Ctx:
