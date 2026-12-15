@@ -53,6 +53,23 @@ def merge(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def catalog_table(data: dict[str, Any]) -> str:
+    """Markdown table of every source: domain, linked full name, author or publisher."""
+    def cell(text: Any) -> str:
+        return str(text or "").replace("|", "\\|").strip()
+
+    rows = ["| Domain | Source | Author or publisher |", "|---|---|---|"]
+    for dom in (data.get("domains") or {}).values():
+        title = cell(dom.get("title"))
+        for src in dom.get("sources", []) or []:
+            name = cell(src.get("name") or src.get("id"))
+            if src.get("url"):
+                name = f"[{name}]({src['url']})"
+            rows.append(f"| {title} | {name} | {cell(src.get('author'))} |")
+            title = ""
+    return "\n".join(rows) + "\n"
+
+
 def user_files(sources_file: str | Iterable[str] = "") -> list[str]:
     """`sources_file` as a list: a YAML list, or one string split on os.pathsep."""
     if not sources_file:

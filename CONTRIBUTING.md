@@ -38,6 +38,8 @@ domains:
     sources:
       - id: my-source              # unique within the domain
         name: Publisher, what it is
+        author: Publisher or expert    # who maintains it, shown in the README catalog
+        url: https://example.org/page  # human-readable page, linked from the README catalog
         kind: tool                 # tool | doctrine | reference | reading
         consult: 'exact command or URL the agent runs to query it'
         markers: ["string seen in the consult command"]  # how the plugin detects a consultation
@@ -62,7 +64,8 @@ Kinds:
 ## Check before you open the PR
 
 ```bash
-python3 -m unittest discover -s tests          # catalog is well formed
+python3 tools/readme_catalog.py                # regenerate the README catalog table
+python3 -m unittest discover -s tests          # catalog is well formed, README in sync
 hermes plugins validate .
 hermes source-first show my-domain            # with the plugin installed from your branch
 hermes source-first check                      # your pin reads as `current`
