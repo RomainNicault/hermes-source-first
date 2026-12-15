@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0
+
+- The starter catalog keeps generic professional practice only. Removed: Ghost theme sources (`ghost-theme-docs`, `gscan-rules`; one product, not the front-end domain) and laws (`cnil-electronic-prospecting`, `us-code-can-spam`; they depend on the user's country). To keep them, copy their entries into your own `sources_file`. CONTRIBUTING gains a "Practice, not law" gate.
+- The README table has one row per domain and publisher (for example, one Cloudflare row), with every source still linked by its full name.
+
 ## 0.9.2
 
 - The README lists every source of the starter catalog with its full name, author or publisher, and a link. The table is generated from `sources/default.yaml` (`python3 tools/readme_catalog.py`); a test fails when they drift apart.

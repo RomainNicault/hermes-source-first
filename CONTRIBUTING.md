@@ -13,7 +13,8 @@ Quality first, format second: an official HTML page beats a third-party `llms.tx
 | Authority | Is it published by the vendor of the thing, a standards body, or a recognized expert in the field? No aggregators, unofficial mirrors or SEO content. |
 | Agent access | Can an agent read it from a terminal, without a browser, a login or a bot-wall workaround? A page that answers 403 to `curl` fails. |
 | Right to use | Can it at least be read and cited? State the license or terms, or `unverified (link only)`. The plugin points to sources; it never copies them. |
-| Generic | Is it useful to many users of the domain, not tied to one project or company setup? Project-specific sources belong in your own `sources_file`. |
+| Generic | Is it useful to many users of the domain, not tied to one project, product niche or company setup? Project-specific sources belong in your own `sources_file`. |
+| Practice, not law | Does it teach how the work is done well (vendor guidance, standards, platform rules of use)? Laws and regulator guidance depend on the user's country: keep them in your own `sources_file`. |
 
 **Ranking.** Among sources that pass, prefer the one that scores better on:
 

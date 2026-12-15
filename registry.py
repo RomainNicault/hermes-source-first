@@ -54,18 +54,21 @@ def merge(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
 
 
 def catalog_table(data: dict[str, Any]) -> str:
-    """Markdown table of every source: domain, linked full name, author or publisher."""
+    """Markdown table, one row per domain and author: linked full names of its sources."""
     def cell(text: Any) -> str:
         return str(text or "").replace("|", "\\|").strip()
 
-    rows = ["| Domain | Source | Author or publisher |", "|---|---|---|"]
+    rows = ["| Domain | Sources | Author or publisher |", "|---|---|---|"]
     for dom in (data.get("domains") or {}).values():
         title = cell(dom.get("title"))
+        groups: dict[str, list[str]] = {}
         for src in dom.get("sources", []) or []:
             name = cell(src.get("name") or src.get("id"))
             if src.get("url"):
                 name = f"[{name}]({src['url']})"
-            rows.append(f"| {title} | {name} | {cell(src.get('author'))} |")
+            groups.setdefault(cell(src.get("author")), []).append(name)
+        for author, names in groups.items():
+            rows.append(f"| {title} | {'<br>'.join(names)} | {author} |")
             title = ""
     return "\n".join(rows) + "\n"
 

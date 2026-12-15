@@ -91,13 +91,14 @@ class Catalog(unittest.TestCase):
         self.assertEqual(tool.render(text), text, "run python3 tools/readme_catalog.py")
         for dom in self.data["domains"].values():
             for src in dom["sources"]:
-                self.assertIn(f"]({src['url']}) | {src['author']} |", text, src["id"])
+                self.assertIn(f"]({src['url']})", text, src["id"])
 
-    def test_catalog_table_escapes_pipes_and_links_names(self):
+    def test_catalog_table_groups_by_author_escapes_pipes_and_links_names(self):
         data = {"domains": {"d": {"title": "A | B", "sources": [
-            {"id": "s", "name": "N", "url": "https://x/y", "author": "P"}, {"id": "t"}]}}}
+            {"id": "s", "name": "N", "url": "https://x/y", "author": "P"}, {"id": "t"},
+            {"id": "u", "name": "M", "url": "https://x/z", "author": "P"}]}}}
         self.assertEqual(registry.catalog_table(data).splitlines()[2:],
-                         ["| A \\| B | [N](https://x/y) | P |", "|  | t |  |"])
+                         ["| A \\| B | [N](https://x/y)<br>[M](https://x/z) | P |", "|  | t |  |"])
 
     def test_files_route_to_domains(self):
         cases = {"/x/theme/assets/main.css": ["front-web"], "partials/modal.hbs": ["front-web"],
