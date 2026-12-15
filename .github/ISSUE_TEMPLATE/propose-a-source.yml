@@ -1,0 +1,41 @@
+name: Propose a source
+description: Suggest an expert source (or a new domain) for the starter catalog. No code needed.
+title: "Source: <domain> / <source name>"
+labels: ["good first source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! You don't need to write YAML: describe the source and a maintainer or contributor will turn it into an entry.
+        Gates and ranking: see [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md).
+  - type: input
+    id: domain
+    attributes:
+      label: Domain
+      description: Existing domain (e.g. python, cloudflare) or a new one.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Source link
+    validations:
+      required: true
+  - type: input
+    id: maintainer
+    attributes:
+      label: Who maintains it
+      description: Vendor, standards body, recognized expert...
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why an agent should use it before its own memory
+      description: What does the model usually get wrong or outdated here?
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License or terms (if known)
