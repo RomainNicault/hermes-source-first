@@ -17,6 +17,8 @@ domains:
     sources:
       - id: modern-web-guidance
         name: Modern Web Guidance (Chrome, Edge, Firefox, MDN)
+        author: Google Chrome
+        url: https://github.com/GoogleChrome/modern-web-guidance
         kind: tool
         consult: 'npx -y modern-web-guidance@1.0.4 search "<2-5 English words, one capability>" then npx -y modern-web-guidance@1.0.4 retrieve "<id>"'
         markers: ["modern-web-guidance"]
@@ -26,6 +28,8 @@ domains:
         license: Apache-2.0
       - id: ghost-theme-docs
         name: Ghost Developer Docs, Handlebars themes
+        author: Ghost Foundation
+        url: https://docs.ghost.org/themes
         kind: reference
         consult: 'curl -s https://docs.ghost.org/themes.md (index : https://docs.ghost.org/llms.txt)'
         markers: ["docs.ghost.org"]
@@ -36,6 +40,8 @@ domains:
         license: proprietary
       - id: gscan-rules
         name: gscan, Ghost theme validation rules
+        author: Ghost Foundation
+        url: https://github.com/TryGhost/gscan
         kind: reference
         consult: 'gscan --zip <theme>; rules: TryGhost/gscan packages/gscan/lib/specs/v6.js'
         markers: ["gscan"]
@@ -49,6 +55,8 @@ domains:
     sources:
       - id: context7
         name: Context7 (Upstash)
+        author: Upstash
+        url: https://context7.com/
         kind: tool
         consult: 'npx ctx7@0.13.3 library <name> "<question>" then npx ctx7@0.13.3 docs <libraryId> "<question>"'
         markers: ["ctx7", "context7"]
@@ -62,12 +70,16 @@ domains:
     sources:
       - id: cf-cli
         name: Cloudflare cf CLI
+        author: Cloudflare
+        url: https://developers.cloudflare.com/cf/
         kind: tool
         consult: 'cf cli search "<task>" then cf schema <command> or cf <command> --help'
         license: unverified (link only)
         markers: ["cf cli search", "cf schema"]
       - id: cloudflare-workers-best-practices
         name: Cloudflare skills, workers-best-practices
+        author: Cloudflare
+        url: https://github.com/cloudflare/skills/tree/main/skills/workers-best-practices
         kind: doctrine
         consult: hermes skills inspect cloudflare/skills/skills/workers-best-practices
         markers: ["cloudflare/skills"]
@@ -77,6 +89,8 @@ domains:
         license: Apache-2.0
       - id: cloudflare-web-perf
         name: Cloudflare skills, web-perf
+        author: Cloudflare
+        url: https://github.com/cloudflare/skills/tree/main/skills/web-perf
         kind: doctrine
         consult: hermes skills inspect cloudflare/skills/skills/web-perf
         markers: ["cloudflare/skills"]
@@ -86,6 +100,8 @@ domains:
         license: Apache-2.0
       - id: cloudflare-wrangler
         name: Cloudflare skills, wrangler
+        author: Cloudflare
+        url: https://github.com/cloudflare/skills/tree/main/skills/wrangler
         kind: doctrine
         consult: hermes skills inspect cloudflare/skills/skills/wrangler
         markers: ["cloudflare/skills"]
@@ -95,6 +111,8 @@ domains:
         license: Apache-2.0
       - id: cloudflare-turnstile-spin
         name: Cloudflare skills, turnstile-spin
+        author: Cloudflare
+        url: https://github.com/cloudflare/skills/tree/main/skills/turnstile-spin
         kind: doctrine
         consult: hermes skills inspect cloudflare/skills/skills/turnstile-spin
         markers: ["cloudflare/skills"]
@@ -104,6 +122,8 @@ domains:
         license: Apache-2.0
       - id: cloudflare-workers-development
         name: Cloudflare skills, workers-development
+        author: Cloudflare
+        url: https://github.com/cloudflare/skills/tree/main/skills/workers-development
         kind: doctrine
         consult: hermes skills inspect cloudflare/skills/skills/workers-development
         markers: ["cloudflare/skills"]
@@ -113,6 +133,8 @@ domains:
         license: Apache-2.0
       - id: cloudflare-one
         name: Cloudflare skills, cloudflare-one (Access, Zero Trust)
+        author: Cloudflare
+        url: https://github.com/cloudflare/skills/tree/main/skills/cloudflare-one
         kind: doctrine
         consult: hermes skills inspect cloudflare/skills/skills/cloudflare-one
         markers: ["cloudflare/skills"]
@@ -121,7 +143,9 @@ domains:
         pin: 0ebb24138425f111994af3d8d9d5560d2dc68926
         license: Apache-2.0
       - id: cloudflare-product-choice
-        name: Cloudflare skills, cloudflare (choix de produit)
+        name: Cloudflare skills, cloudflare (product choice)
+        author: Cloudflare
+        url: https://github.com/cloudflare/skills/tree/main/skills/cloudflare
         kind: doctrine
         consult: hermes skills inspect cloudflare/skills/skills/cloudflare
         markers: ["cloudflare/skills"]
@@ -131,6 +155,8 @@ domains:
         license: Apache-2.0
       - id: cloudflare-workers-profiling
         name: Cloudflare skills, workers-profiling
+        author: Cloudflare
+        url: https://github.com/cloudflare/skills/tree/main/skills/workers-profiling
         kind: doctrine
         consult: hermes skills inspect cloudflare/skills/skills/workers-profiling
         markers: ["cloudflare/skills"]
@@ -140,6 +166,8 @@ domains:
         license: Apache-2.0
       - id: cloudflare-docs-llms
         name: Cloudflare Developer Documentation (llms.txt, index par produit)
+        author: Cloudflare
+        url: https://developers.cloudflare.com/
         kind: reference
         consult: 'curl -s https://developers.cloudflare.com/llms.txt (index), then <product>/llms.txt and the linked .md pages (workers, d1, turnstile, cloudflare-one)'
         markers: ["developers.cloudflare.com"]
@@ -153,6 +181,8 @@ domains:
     sources:
       - id: trailofbits-modern-python
         name: Trail of Bits, modern-python
+        author: Trail of Bits
+        url: https://github.com/trailofbits/skills/tree/main/plugins/modern-python
         kind: doctrine
         consult: hermes skills inspect trailofbits/skills/plugins/modern-python/skills/modern-python
         markers: ["trailofbits/skills", "modern-python"]
@@ -166,18 +196,24 @@ domains:
     sources:
       - id: ubuntu-server-docs
         name: Ubuntu Server documentation (storage, backups, observability, logging)
+        author: Canonical
+        url: https://documentation.ubuntu.com/server/
         kind: reference
         consult: 'curl -s https://documentation.ubuntu.com/server/llms.txt (index), then the linked .md pages'
         markers: ["ubuntu.com/server/docs", "documentation.ubuntu.com/server"]
         license: CC-BY-SA-3.0
       - id: use-method-linux
         name: USE Method, Linux performance checklist (utilization, saturation, errors per resource)
+        author: Brendan Gregg
+        url: https://www.brendangregg.com/USEmethod/use-linux.html
         kind: reference
         consult: https://www.brendangregg.com/USEmethod/use-linux.html
         license: unverified (link only)
         markers: ["USEmethod", "use-linux"]
       - id: systemd-man
         name: systemd manual pages (journald.conf, tmpfiles.d, timers, systemd-oomd, resource-control)
+        author: systemd project
+        url: https://www.freedesktop.org/software/systemd/man/latest/
         kind: reference
         consult: https://www.freedesktop.org/software/systemd/man/latest/ (or `man <page>` on the host)
         markers: ["freedesktop.org/software/systemd", "journald.conf"]
@@ -189,6 +225,8 @@ domains:
     sources:
       - id: gh-workflow-syntax
         name: GitHub Docs, Workflow syntax (permissions, concurrency, timeout-minutes, paths)
+        author: GitHub
+        url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
         kind: reference
         consult: 'curl -s "https://docs.github.com/api/article?pathname=/en/actions/reference/workflows-and-actions/workflow-syntax" (JSON, champ body)'
         markers: ["workflow-syntax"]
@@ -198,6 +236,8 @@ domains:
         pin: 28d27064d49fe856efee59fbaa017c0c0d4aa2ff
       - id: gh-required-status-checks
         name: GitHub Docs, Troubleshooting required status checks (path filters leave a check pending)
+        author: GitHub
+        url: https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks
         kind: reference
         consult: 'curl -s "https://docs.github.com/api/article?pathname=/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks"'
         markers: ["required-status-checks"]
@@ -207,6 +247,8 @@ domains:
         pin: 1e2b8ffbfec757f2e12bd917ca4cbf21268b18f1
       - id: actionlint
         name: actionlint, workflow linter (syntax, expressions, shellcheck); one binary, file:line output
+        author: rhysd (Linda_pp)
+        url: https://github.com/rhysd/actionlint
         kind: tool
         consult: 'actionlint -color; rules: https://github.com/rhysd/actionlint/blob/main/docs/checks.md'
         markers: ["actionlint"]
@@ -220,6 +262,8 @@ domains:
     sources:
       - id: nng
         name: Nielsen Norman Group (NN/g)
+        author: Nielsen Norman Group
+        url: https://www.nngroup.com/
         kind: reading
         consult: 'curl -sL https://www.nngroup.com/feed/rss/ (recent); search: https://www.nngroup.com/search/?q=<words>; read the article, cite title and link'
         markers: ["nngroup.com"]
@@ -231,6 +275,8 @@ domains:
         license: proprietary
       - id: lukew
         name: LukeW, Digital Product Design + Strategy
+        author: Luke Wroblewski
+        url: https://www.lukew.com/
         kind: reading
         consult: 'curl -sL https://www.lukew.com/ff/rss.xml (recent); search: https://www.lukew.com/ff/search.asp?q=<words>; read the entry, cite title and link'
         markers: ["lukew.com"]
@@ -243,6 +289,8 @@ domains:
     sources:
       - id: docker-compose-patterns
         name: Docker skills, compose-patterns (services, healthchecks, volumes, destructive commands)
+        author: Docker
+        url: https://github.com/docker/skills/tree/main/skills/docker-compose-patterns
         kind: doctrine
         consult: hermes skills inspect docker/skills/skills/docker-compose-patterns
         markers: ["docker/skills/skills/docker-compose-patterns"]
@@ -252,6 +300,8 @@ domains:
         license: Apache-2.0
       - id: docker-build-strategies
         name: Docker skills, build-strategies (Dockerfile, caching, hardening)
+        author: Docker
+        url: https://github.com/docker/skills/tree/main/skills/docker-build-strategies
         kind: doctrine
         consult: hermes skills inspect docker/skills/skills/docker-build-strategies
         markers: ["docker/skills/skills/docker-build-strategies"]
@@ -261,6 +311,8 @@ domains:
         license: Apache-2.0
       - id: docker-docs
         name: Docker Docs (Compose reference, build, security)
+        author: Docker
+        url: https://docs.docker.com/
         kind: reference
         consult: 'curl -s https://docs.docker.com/llms.txt (index), then the linked .md pages'
         markers: ["docs.docker.com"]
@@ -274,6 +326,8 @@ domains:
     sources:
       - id: sqlite-docs
         name: SQLite documentation (when to use, limits, PRAGMA, WAL, Online Backup API, VACUUM INTO, STRICT tables, foreign keys, How To Corrupt)
+        author: SQLite (D. Richard Hipp and team)
+        url: https://sqlite.org/docs.html
         kind: reference
         consult: 'curl -s https://sqlite.org/pragma.html (settings), https://sqlite.org/wal.html (WAL, checkpoints), https://sqlite.org/backup.html and https://sqlite.org/lang_vacuum.html (safe live copy), https://sqlite.org/whentouse.html and https://sqlite.org/limits.html (strategy), https://sqlite.org/stricttables.html and https://sqlite.org/foreignkeys.html (schema integrity), https://sqlite.org/howtocorrupt.html (hazards)'
         markers: ["sqlite.org/pragma", "sqlite.org/wal.html", "sqlite.org/backup.html", "sqlite.org/lang_vacuum", "sqlite.org/whentouse", "sqlite.org/limits", "sqlite.org/stricttables", "sqlite.org/foreignkeys", "sqlite.org/howtocorrupt"]
@@ -299,6 +353,8 @@ domains:
             url: https://sqlite.org/howtocorrupt.html
       - id: python-sqlite3
         name: Python documentation, sqlite3 module (transactions, autocommit, connection context manager, backup)
+        author: Python Software Foundation
+        url: https://docs.python.org/3/library/sqlite3.html
         kind: reference
         consult: 'curl -s https://docs.python.org/3/library/sqlite3.html'
         markers: ["docs.python.org/3/library/sqlite3", "library/sqlite3"]
@@ -324,6 +380,8 @@ domains:
     sources:
     - id: hermes-docs
       name: Nous Research, Hermes Agent documentation index
+      author: Nous Research
+      url: https://hermes-agent.nousresearch.com/docs/
       kind: reference
       consult: curl -fsSL https://hermes-agent.nousresearch.com/docs/llms.txt; then read the linked documentation page for the task
       markers:
@@ -332,6 +390,8 @@ domains:
       reviewed: 2026-12-09
     - id: hermes-agent-skill
       name: Nous Research, Hermes Agent official skill
+      author: Nous Research
+      url: https://github.com/NousResearch/hermes-agent/tree/main/skills/autonomous-ai-agents/hermes-agent
       kind: doctrine
       consult: hermes skills inspect NousResearch/hermes-agent/skills/autonomous-ai-agents/hermes-agent
       markers:
@@ -342,6 +402,8 @@ domains:
       license: MIT
     - id: hermes-plugin-guide
       name: Nous Research, Hermes plugin developer guide
+      author: Nous Research
+      url: https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/developer-guide/plugins/index.md
       kind: reference
       consult: curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/apps/docs/content/en/developer-guide/plugins/index.md
       markers:
@@ -352,6 +414,8 @@ domains:
       license: MIT
     - id: hermes-plugin-catalog
       name: Nous Research, plugin catalog admission rules
+      author: Nous Research
+      url: https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/README.md
       kind: reference
       consult: curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/plugin-catalog/README.md
       markers:
@@ -374,6 +438,8 @@ domains:
     sources:
     - id: agent-skills-spec
       name: Agent Skills, open specification and skill creation guidance
+      author: Agent Skills open standard
+      url: https://agentskills.io/specification
       kind: reference
       consult: curl -sL https://agentskills.io/llms.txt; curl -sL https://agentskills.io/specification.md
       markers:
@@ -384,6 +450,8 @@ domains:
       license: CC-BY-4.0
     - id: anthropic-skill-creator
       name: Anthropic, skill-creator authoring and evaluation workflow
+      author: Anthropic
+      url: https://github.com/anthropics/skills/tree/main/skills/skill-creator
       kind: doctrine
       consult: hermes skills inspect anthropics/skills/skills/skill-creator
       markers:
@@ -394,6 +462,8 @@ domains:
       license: Apache-2.0
     - id: anthropic-agent-engineering
       name: Anthropic Engineering, agent workflows and context engineering
+      author: Anthropic
+      url: https://www.anthropic.com/engineering
       kind: reference
       consult: curl -sL https://www.anthropic.com/engineering/building-effective-agents; curl -sL https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
       markers:
@@ -403,6 +473,8 @@ domains:
       reviewed: 2026-12-09
     - id: openai-prompt-engineering
       name: OpenAI, prompt engineering guide
+      author: OpenAI
+      url: https://platform.openai.com/docs/guides/prompt-engineering
       kind: reference
       consult: curl -sL https://platform.openai.com/docs/guides/prompt-engineering
       markers:
@@ -424,6 +496,8 @@ domains:
     sources:
     - id: anthropic-api-docs
       name: Anthropic Claude Developer Platform documentation
+      author: Anthropic
+      url: https://platform.claude.com/docs
       kind: reference
       consult: curl -fsSL https://platform.claude.com/llms.txt; then fetch the linked Markdown page for the specific API question
       markers:
@@ -432,6 +506,8 @@ domains:
       reviewed: 2026-12-09
     - id: openai-api-docs
       name: OpenAI API guides and endpoint reference
+      author: OpenAI
+      url: https://developers.openai.com/api
       kind: reference
       consult: curl -fsSL https://developers.openai.com/api/llms.txt; then fetch the guides or endpoint reference index and the relevant linked page
       markers:
@@ -440,6 +516,8 @@ domains:
       reviewed: 2026-12-09
     - id: gemini-api-docs
       name: Google Gemini API and AI Studio documentation
+      author: Google
+      url: https://ai.google.dev/gemini-api/docs
       kind: reference
       consult: curl -fsSL https://aistudio.google.com/llms.txt; then fetch the linked Markdown page for the specific API question
       markers:
@@ -448,6 +526,8 @@ domains:
       reviewed: 2026-12-09
     - id: openrouter-api-docs
       name: OpenRouter documentation and API reference
+      author: OpenRouter
+      url: https://openrouter.ai/docs
       kind: reference
       consult: curl -fsSL https://openrouter.ai/docs/llms.txt; then fetch the linked documentation or API reference page for the specific question
       markers:
@@ -470,6 +550,8 @@ domains:
     sources:
     - id: owasp-ai-agent-security
       name: OWASP Cheat Sheet Series, AI Agent Security
+      author: OWASP Foundation
+      url: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
       kind: reference
       consult: curl -fsSL https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/AI_Agent_Security_Cheat_Sheet.md
       markers:
@@ -480,6 +562,8 @@ domains:
       license: CC-BY-SA-4.0
     - id: owasp-prompt-injection
       name: OWASP Cheat Sheet Series, LLM Prompt Injection Prevention
+      author: OWASP Foundation
+      url: https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html
       kind: reference
       consult: curl -fsSL https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.md
       markers:
@@ -490,6 +574,8 @@ domains:
       license: CC-BY-SA-4.0
     - id: owasp-secrets-management
       name: OWASP Cheat Sheet Series, Secrets Management
+      author: OWASP Foundation
+      url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
       kind: reference
       consult: curl -fsSL https://raw.githubusercontent.com/OWASP/CheatSheetSeries/master/cheatsheets/Secrets_Management_Cheat_Sheet.md
       markers:
@@ -500,6 +586,8 @@ domains:
       license: CC-BY-SA-4.0
     - id: simon-willison-prompt-injection
       name: Simon Willison, prompt injection and the lethal trifecta
+      author: Simon Willison
+      url: https://simonwillison.net/tags/prompt-injection/
       kind: reading
       consult: curl -fsSL https://simonwillison.net/atom/everything/ ; curl -fsSL https://simonwillison.net/tags/prompt-injection/ ; curl -fsSL https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
       markers:
@@ -530,6 +618,8 @@ domains:
     sources:
     - id: google-workspace-cli
       name: Google Workspace CLI documentation (agent commands and service coverage)
+      author: Google
+      url: https://developers.google.com/workspace/guides/workspace-cli
       kind: reference
       consult: curl -fsSL https://developers.google.com/workspace/guides/workspace-cli.md.txt
       markers:
@@ -538,6 +628,8 @@ domains:
       reviewed: 2026-12-09
     - id: google-oauth-scopes
       name: Google OAuth 2.0 scopes for Google APIs
+      author: Google
+      url: https://developers.google.com/identity/protocols/oauth2/scopes
       kind: reference
       consult: curl -fsSL https://developers.google.com/identity/protocols/oauth2/scopes.md.txt
       markers:
@@ -546,6 +638,8 @@ domains:
       reviewed: 2026-12-09
     - id: microsoft-graph-docs
       name: Microsoft Graph documentation (overview, REST API and permissions)
+      author: Microsoft
+      url: https://learn.microsoft.com/en-us/graph/overview
       kind: reference
       consult: curl -fsSL https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/concepts/overview.md && curl -fsSL https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-docs-contrib/main/concepts/permissions-reference.md
       markers:
@@ -568,6 +662,8 @@ domains:
     sources:
     - id: playwright-best-practices
       name: Microsoft Playwright, best practices for reliable automation
+      author: Microsoft
+      url: https://playwright.dev/docs/best-practices
       kind: reference
       consult: curl -fsSL https://playwright.dev/docs/best-practices
       markers:
@@ -578,6 +674,8 @@ domains:
       license: Apache-2.0
     - id: playwright-locators
       name: Microsoft Playwright, locators and auto-waiting
+      author: Microsoft
+      url: https://playwright.dev/docs/locators
       kind: reference
       consult: curl -fsSL https://playwright.dev/docs/locators
       markers:
@@ -588,6 +686,8 @@ domains:
       license: Apache-2.0
     - id: playwright-mcp
       name: Microsoft Playwright MCP, browser automation for agents
+      author: Microsoft
+      url: https://github.com/microsoft/playwright-mcp
       kind: reference
       consult: curl -fsSL https://raw.githubusercontent.com/microsoft/playwright-mcp/main/README.md
       markers:
@@ -598,6 +698,8 @@ domains:
       license: Apache-2.0
     - id: robots-exclusion-protocol
       name: IETF RFC 9309, Robots Exclusion Protocol
+      author: IETF
+      url: https://www.rfc-editor.org/rfc/rfc9309
       kind: reference
       consult: curl -fsSL https://www.rfc-editor.org/rfc/rfc9309.txt
       markers:
@@ -624,6 +726,8 @@ domains:
     sources:
     - id: x-developer-policy
       name: X Developer Policy and X API documentation index
+      author: X Corp.
+      url: https://docs.x.com/developer-terms/policy
       kind: reference
       consult: curl -fsSL https://docs.x.com/developer-terms/policy.md && curl -fsSL https://docs.x.com/x-api/llms.txt
       markers:
@@ -633,6 +737,8 @@ domains:
       reviewed: 2026-12-09
     - id: linkedin-policies-api
       name: LinkedIn community and automation policies and Marketing API documentation
+      author: LinkedIn
+      url: https://www.linkedin.com/legal/professional-community-policies
       kind: reference
       consult: curl -fsSL https://www.linkedin.com/legal/professional-community-policies && curl -fsSL https://www.linkedin.com/help/linkedin/answer/a1341387 && curl -fsSL https://learn.microsoft.com/en-us/linkedin/marketing/
       markers:
@@ -643,6 +749,8 @@ domains:
       reviewed: 2026-12-09
     - id: reddit-data-api-terms
       name: Reddit Data API Terms and Reddit Rules
+      author: "Reddit, Inc."
+      url: https://redditinc.com/policies/data-api-terms
       kind: reference
       consult: curl -fsSL https://redditinc.com/policies/data-api-terms && curl -fsSL https://redditinc.com/policies/reddit-rules
       markers:
@@ -652,6 +760,8 @@ domains:
       reviewed: 2026-12-09
     - id: meta-instagram-policy
       name: Meta Developer Policies and Instagram Platform overview and documentation index
+      author: Meta
+      url: https://developers.facebook.com/devpolicy
       kind: reference
       consult: curl -fsSL https://developers.facebook.com/devpolicy && curl -fsSL https://developers.facebook.com/documentation/instagram-platform/overview && curl -fsSL https://developers.facebook.com/documentation/instagram-platform/llms.txt
       markers:
@@ -681,6 +791,8 @@ domains:
     sources:
     - id: gmail-sender-guidelines
       name: Google, email sender guidelines for personal Gmail accounts
+      author: Google
+      url: https://support.google.com/a/answer/81126?hl=en
       kind: reference
       consult: curl -fsSL "https://support.google.com/a/answer/81126?hl=en"
       markers:
@@ -689,6 +801,8 @@ domains:
       reviewed: 2026-12-09
     - id: yahoo-sender-best-practices
       name: Yahoo Sender Hub, sender requirements and recommendations
+      author: Yahoo
+      url: https://senders.yahooinc.com/best-practices/
       kind: reference
       consult: curl -fsSL "https://senders.yahooinc.com/best-practices/"
       markers:
@@ -697,6 +811,8 @@ domains:
       reviewed: 2026-12-09
     - id: ietf-rfc8058
       name: IETF RFC 8058, one-click unsubscribe for mailing lists
+      author: IETF
+      url: https://www.rfc-editor.org/rfc/rfc8058
       kind: reference
       consult: curl -fsSL "https://www.rfc-editor.org/rfc/rfc8058.txt"
       markers:
@@ -705,6 +821,8 @@ domains:
       reviewed: 2026-12-09
     - id: cnil-electronic-prospecting
       name: CNIL, electronic direct marketing guidance (France)
+      author: CNIL
+      url: https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique
       kind: reference
       consult: curl -fsSL "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique"
       markers:
@@ -713,6 +831,8 @@ domains:
       reviewed: 2026-12-09
     - id: us-code-can-spam
       name: US House Office of the Law Revision Counsel, CAN-SPAM Act section 7704 (United States)
+      author: US House Office of the Law Revision Counsel
+      url: https://uscode.house.gov/us/usc/t15/s7704/
       kind: reference
       consult: curl -fsSL "https://uscode.house.gov/us/usc/t15/s7704/"
       markers:
@@ -736,6 +856,8 @@ domains:
     sources:
     - id: google-content-quality
       name: Google Search Central, people-first and generative AI content guidance
+      author: Google Search Central
+      url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
       kind: reference
       consult: curl -fsSL https://developers.google.com/search/docs/fundamentals/creating-helpful-content && curl -fsSL https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
       markers:
@@ -745,6 +867,8 @@ domains:
       reviewed: 2026-12-09
     - id: google-spam-policies
       name: Google Search Central, spam policies including scaled content abuse
+      author: Google Search Central
+      url: https://developers.google.com/search/docs/essentials/spam-policies
       kind: reference
       consult: curl -fsSL https://developers.google.com/search/docs/essentials/spam-policies
       markers:
@@ -753,6 +877,8 @@ domains:
       reviewed: 2026-12-09
     - id: google-structured-data
       name: Google Search Central, structured data general guidelines
+      author: Google Search Central
+      url: https://developers.google.com/search/docs/appearance/structured-data/sd-policies
       kind: reference
       consult: curl -fsSL https://developers.google.com/search/docs/appearance/structured-data/sd-policies
       markers:
@@ -761,6 +887,8 @@ domains:
       reviewed: 2026-12-09
     - id: google-search-central-blog
       name: Google Search Central Blog, Search announcements and guidance
+      author: Google Search Central
+      url: https://developers.google.com/search/blog
       kind: reading
       consult: curl -fsSL https://developers.google.com/search/blog/feed.xml (recent posts); read the matching post, cite title and link
       markers:

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.2
+
+- The README lists every source of the starter catalog with its full name, author or publisher, and a link. The table is generated from `sources/default.yaml` (`python3 tools/readme_catalog.py`); a test fails when they drift apart.
+- Each catalog source now carries `author` and `url` fields (see the template in `CONTRIBUTING.md`). The plugin reads no network for them.
+
 ## 0.9.1
 
 - The Docker write reminder now covers Compose override and variant files (`compose.override.yaml`, `docker-compose.cpu.yml`) and suffixed Dockerfiles (`Dockerfile.dev`, `build.Dockerfile`). Edits to these files triggered no reminder before.

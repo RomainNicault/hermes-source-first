@@ -80,6 +80,24 @@ class Catalog(unittest.TestCase):
                 if src.get("pin"):
                     self.assertRegex(src["pin"], r"^[0-9a-f]{40}$")
                     self.assertTrue(src.get("repo") and src.get("path"), src["id"])
+                self.assertTrue(src.get("author"), src["id"])
+                self.assertRegex(src.get("url", ""), r"^https://\S+$", src["id"])
+
+    def test_readme_lists_the_whole_catalog(self):
+        spec = importlib.util.spec_from_file_location("readme_catalog", ROOT / "tools" / "readme_catalog.py")
+        tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tool)
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(tool.render(text), text, "run python3 tools/readme_catalog.py")
+        for dom in self.data["domains"].values():
+            for src in dom["sources"]:
+                self.assertIn(f"]({src['url']}) | {src['author']} |", text, src["id"])
+
+    def test_catalog_table_escapes_pipes_and_links_names(self):
+        data = {"domains": {"d": {"title": "A | B", "sources": [
+            {"id": "s", "name": "N", "url": "https://x/y", "author": "P"}, {"id": "t"}]}}}
+        self.assertEqual(registry.catalog_table(data).splitlines()[2:],
+                         ["| A \\| B | [N](https://x/y) | P |", "|  | t |  |"])
 
     def test_files_route_to_domains(self):
         cases = {"/x/theme/assets/main.css": ["front-web"], "partials/modal.hbs": ["front-web"],
