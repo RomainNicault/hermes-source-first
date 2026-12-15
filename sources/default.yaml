@@ -26,29 +26,6 @@ domains:
         path: skills/modern-web-guidance/SKILL.md
         pin: 2b4aa13a72dd47cd135b06ce5abfccd92e19b24f
         license: Apache-2.0
-      - id: ghost-theme-docs
-        name: Ghost Developer Docs, Handlebars themes
-        author: Ghost Foundation
-        url: https://docs.ghost.org/themes
-        kind: reference
-        consult: 'curl -s https://docs.ghost.org/themes.md (index : https://docs.ghost.org/llms.txt)'
-        markers: ["docs.ghost.org"]
-        repo: TryGhost/Docs
-        path: themes.mdx
-        # Docs under Ghost Foundation copyright: read and point only, copy no rule.
-        pin: c697f406056d36974597124aa71108ec9da9cae8
-        license: proprietary
-      - id: gscan-rules
-        name: gscan, Ghost theme validation rules
-        author: Ghost Foundation
-        url: https://github.com/TryGhost/gscan
-        kind: reference
-        consult: 'gscan --zip <theme>; rules: TryGhost/gscan packages/gscan/lib/specs/v6.js'
-        markers: ["gscan"]
-        repo: TryGhost/gscan
-        path: packages/gscan/lib/specs/v6.js
-        pin: 36cea73b2fb2f253dfdc1bd1bded1f32aeb3640e
-        license: MIT
   libraries:
     title: Third-party library, SDK or CLI APIs
     files: []
@@ -771,7 +748,7 @@ domains:
       license: unverified (link only)
       reviewed: 2026-12-09
   email-outreach:
-    title: Email outreach (deliverability, authentication, unsubscribe and compliance)
+    title: Email outreach (deliverability, authentication, unsubscribe and sender requirements)
     files: []
     topics:
     - cold email
@@ -786,8 +763,6 @@ domains:
     - dkim
     - spf
     - unsubscribe
-    - can-spam
-    - eprivacy
     sources:
     - id: gmail-sender-guidelines
       name: Google, email sender guidelines for personal Gmail accounts
@@ -817,26 +792,6 @@ domains:
       consult: curl -fsSL "https://www.rfc-editor.org/rfc/rfc8058.txt"
       markers:
       - rfc-editor.org/rfc/rfc8058
-      license: unverified (link only)
-      reviewed: 2026-12-09
-    - id: cnil-electronic-prospecting
-      name: CNIL, electronic direct marketing guidance (France)
-      author: CNIL
-      url: https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique
-      kind: reference
-      consult: curl -fsSL "https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique"
-      markers:
-      - cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique
-      license: unverified (link only)
-      reviewed: 2026-12-09
-    - id: us-code-can-spam
-      name: US House Office of the Law Revision Counsel, CAN-SPAM Act section 7704 (United States)
-      author: US House Office of the Law Revision Counsel
-      url: https://uscode.house.gov/us/usc/t15/s7704/
-      kind: reference
-      consult: curl -fsSL "https://uscode.house.gov/us/usc/t15/s7704/"
-      markers:
-      - uscode.house.gov/us/usc/t15/s7704
       license: unverified (link only)
       reviewed: 2026-12-09
   content-seo:
