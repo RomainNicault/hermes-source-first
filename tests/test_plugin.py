@@ -57,6 +57,15 @@ class Catalog(unittest.TestCase):
         for text in ("étape compose-mandat du projet", "compose la page wiki", "un container CSS", "conteneur de preuves"):
             self.assertFalse(hit(text), text)
 
+    def test_docker_files_cover_variants(self):
+        hit = lambda path: "docker" in registry.domains_for_path(self.data, path)
+        for path in ("/p/compose.yaml", "/p/docker-compose.yml", "/p/minuspod/docker-compose.cpu.yml",
+                     "/p/compose.override.yaml", "/p/docker-compose.prod.yaml", "/p/Dockerfile",
+                     "/p/Dockerfile.dev", "/p/build.Dockerfile", "/p/app.dockerfile", "/p/.dockerignore"):
+            self.assertTrue(hit(path), path)
+        for path in ("/p/compose_project.py", "/p/compose-finalize.md", "/p/test_compose_split.py"):
+            self.assertFalse(hit(path), path)
+
     def test_docker_markers_attribute_one_source(self):
         found = registry.consulted_sources(
             self.data, "hermes skills inspect docker/skills/skills/docker-compose-patterns")

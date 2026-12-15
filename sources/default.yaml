@@ -238,7 +238,7 @@ domains:
         license: proprietary
   docker:
     title: Docker and Compose (Dockerfile, compose.yaml, builds, destructive commands)
-    files: ["compose.yaml", "compose.yml", "docker-compose.yml", "docker-compose.yaml", "Dockerfile", "*.dockerfile", ".dockerignore"]
+    files: ["compose.yaml", "compose.yml", "compose.*.yaml", "compose.*.yml", "docker-compose.yml", "docker-compose.yaml", "docker-compose.*.yml", "docker-compose.*.yaml", "Dockerfile", "Dockerfile.*", "*.Dockerfile", "*.dockerfile", ".dockerignore"]
     topics: ["docker", "dockerfile", "docker-compose", "compose.yaml", "compose.yml", "dockerignore", "healthcheck"]
     sources:
       - id: docker-compose-patterns
