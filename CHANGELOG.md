@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1
+
+- The Docker write reminder now covers Compose override and variant files (`compose.override.yaml`, `docker-compose.cpu.yml`) and suffixed Dockerfiles (`Dockerfile.dev`, `build.Dockerfile`). Edits to these files triggered no reminder before.
+
 ## 0.9.0
 
 - Works on a stock Hermes install: YAML is read with Hermes's public `hermes_yaml.safe_load` (PyYAML is only a fallback outside Hermes).
